@@ -24,6 +24,39 @@
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 <link rel="icon" type="image/png" href="../images/favicon-32.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<style>
+.faq-group{margin-top:56px}
+.faq-group:first-of-type{margin-top:40px}
+.faq-group h3{font-family:"Public Sans",sans-serif;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--indigo);margin:0 0 8px}
+.faq{border-top:1px solid var(--line)}
+.faq:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:22px 40px 22px 0;position:relative;font-size:18px;font-weight:500;color:var(--black)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:0;top:18px;font-size:26px;font-weight:300;color:var(--indigo);transition:transform .15s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq summary:hover{color:var(--indigo)}
+.faq .svar{padding:0 0 24px;max-width:760px}
+.faq .svar p{margin:0 0 12px}
+.faq .svar ol,.faq .svar ul{margin:0 0 12px;padding-left:22px}
+.faq .svar li{margin-bottom:6px}
+.regne{display:grid;grid-template-columns:1fr 1fr;gap:64px;margin-top:40px;align-items:start}
+.regne-tekst p{color:#d7dee6;margin:0 0 16px;font-size:17px}
+.regnestykke{border-top:1px solid rgba(255,255,255,.25)}
+.regnestykke .rad{display:flex;gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.25);font-size:19px;color:#fff}
+.regnestykke .op{width:20px;flex:none;color:var(--cyan);font-size:22px;font-weight:300}
+.regnestykke .sum{border-bottom:0;border-top:2px solid #fff;font-weight:600}
+.regnestykke .andel{background:var(--cyan);color:var(--navy);border:0;padding:16px 20px;font-weight:500;font-size:17px}
+.regnestykke .andel .op{display:none}
+.navy .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:48px}
+.navy .notes p{margin:0;color:#d7dee6;font-size:15.5px}
+.navy .notes strong{display:block;color:#fff;font-weight:500;margin-bottom:6px}
+.feature-grid.grid-4{grid-template-columns:repeat(4,1fr);gap:40px}
+@media (max-width:1100px){.feature-grid.grid-4{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.feature-grid.grid-4{grid-template-columns:1fr}}
+.budsjett-note{margin-top:40px;padding:24px 28px;background:var(--off);border-left:3px solid var(--indigo);max-width:760px}
+.budsjett-note p{margin:0}
+@media (max-width:860px){.navy .notes,.regne{grid-template-columns:1fr;gap:32px}}
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -64,13 +97,103 @@
     <div class="feature">
       <span class="num">03</span>
       <h3>Vi driver og forbedrer</h3>
-      <p>Vi følger med på resultatene, justerer kampanjene og øker budsjettet gradvis når det lønner seg.</p>
+      <p>Vi følger med på resultatene, justerer kampanjene og anbefaler å øke budsjettet når det lønner seg.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block navy">
+  <p class="section-kicker">Slik regner vi</p>
+  <h2 class="statement">Vi tar bare en andel av det annonsene faktisk tjener inn.</h2>
+  <div class="regne">
+    <div class="regne-tekst">
+      <p>Hver måned regner vi ut hva annonsene har gitt dere i fortjeneste. Vi tar en avtalt andel av den, og dere beholder alltid mesteparten.</p>
+      <p>Gir annonsene ingen fortjeneste, betaler dere ingenting til oss.</p>
+    </div>
+    <div class="regnestykke" role="table" aria-label="Slik regner vi ut fortjenesten">
+      <div class="rad" role="row"><span class="op" role="cell"></span><span role="cell">Salg fra annonsene</span></div>
+      <div class="rad" role="row"><span class="op" role="cell">&minus;</span><span role="cell">Mva</span></div>
+      <div class="rad" role="row"><span class="op" role="cell">&minus;</span><span role="cell">Varekostnad</span></div>
+      <div class="rad" role="row"><span class="op" role="cell">&minus;</span><span role="cell">Annonsekostnad</span></div>
+      <div class="rad sum" role="row"><span class="op" role="cell">=</span><span role="cell">Fortjenesten annonsene ga</span></div>
+      <div class="rad andel" role="row"><span class="op" role="cell"></span><span role="cell">Vi tar en andel. Dere beholder resten.</span></div>
+    </div>
+  </div>
+  <div class="notes">
+    <p><strong>Returer trekkes fra</strong>Vi gjør opp etterskuddsvis etter at måneden er over, så dere bare betaler for gjennomførte salg.</p>
+    <p><strong>Rabatter regnes riktig</strong>Vi regner ut fra prisen kunden faktisk betalte. Lavere margin gir lavere andel til oss.</p>
+  </div>
+</section>
+
+<section class="block">
+  <p class="section-kicker">Ærlige tall</p>
+  <h2 class="statement">Dere betaler bare for salg annonsene faktisk skaper.</h2>
+  <div class="feature-grid grid-4">
+    <div class="feature">
+      <span class="num">01</span>
+      <h3>Navnet deres holdes utenfor</h3>
+      <p>Søk på firmanavnet og nettadressen deres er ekskludert i Google Ads. Kunder som allerede kjenner dere, koster ingenting.</p>
+    </div>
+    <div class="feature">
+      <span class="num">02</span>
+      <h3>Bare ekte klikk teller</h3>
+      <p>Kunden må ha klikket på annonsen og handlet innen sju dager. Visninger uten klikk og senere kjøp uten annonseklikk teller ikke.</p>
+    </div>
+    <div class="feature">
+      <span class="num">03</span>
+      <h3>Sjekket mot Shopify</h3>
+      <p>Google og Meta vil gjerne ta æren for samme salg. Vi sjekker tallene mot faktiske ordrer, så én ordre aldri telles to ganger.</p>
     </div>
     <div class="feature">
       <span class="num">04</span>
-      <h3>Betalt etter resultater</h3>
-      <p>Hver måned regner vi ut fortjenesten annonsene har gitt, og tar en andel av den. Gir de ingen fortjeneste, betaler dere ingenting til oss.</p>
+      <h3>Testkjøp før start</h3>
+      <p>Før annonsene skrus på, tester vi sporingen med et ekte testkjøp. Da vet vi at tallene stemmer fra første dag.</p>
     </div>
+  </div>
+</section>
+
+<section class="block off">
+  <p class="section-kicker">Dere har kontrollen</p>
+  <h2 class="statement">Kontoen, budsjettet og avgjørelsene er deres.</h2>
+  <div class="two-col">
+    <div>
+      <p><strong>Dere eier alt.</strong> Annonsekontoen står i bedriftens navn, og dere har full tilgang hele veien. Avslutter vi samarbeidet, beholder dere kontoen, historikken og kampanjene.</p>
+      <p><strong>Dere bestemmer budsjettet.</strong> Det er deres kort som ligger inne. Vi kommer med anbefalinger, men endrer aldri budsjettet uten at dere har sagt ja.</p>
+    </div>
+    <div>
+      <p><strong>Dere godkjenner annonsene.</strong> Vil dere lese gjennom annonsene først, sender vi dem til dere før de går ut.</p>
+      <p><strong>Ingen binding.</strong> Annonsene kan settes på pause samme dag, og avtalen kan sies opp med én måneds varsel.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <p class="section-kicker">Kom i gang</p>
+  <h2 class="statement">Rundt 20 minutter fra dere.</h2>
+  <div class="feature-grid grid-4">
+    <div class="feature">
+      <span class="num">01</span>
+      <h3>Avtale</h3>
+      <p>Vi går gjennom tallene sammen og signerer en enkel avtale.</p>
+    </div>
+    <div class="feature">
+      <span class="num">02</span>
+      <h3>Tilganger</h3>
+      <p>Dere gir oss tilgang til nettbutikken og annonsekontoen, og legger inn bedriftskortet.</p>
+    </div>
+    <div class="feature">
+      <span class="num">03</span>
+      <h3>Testkjøp</h3>
+      <p>Dere lager en rabattkode til testkjøpet, så vi kan sjekke sporingen.</p>
+    </div>
+    <div class="feature">
+      <span class="num">04</span>
+      <h3>Annonsene starter</h3>
+      <p>Vi bygger kampanjene og setter dem i gang.</p>
+    </div>
+  </div>
+  <div class="budsjett-note">
+    <p><strong>Minimum 3 000 kr i måneden i annonsebudsjett.</strong> Lavt med vilje, så det er trygt å teste. Vi anbefaler å gi det tre måneder, siden Google bruker de første ukene på å lære hvem som kjøper.</p>
   </div>
 </section>
 
@@ -84,6 +207,22 @@
     <div>
       <p>Før vi starter, ser vi på tallene sammen med dere. Er det ikke lønnsomt for begge parter, sier vi det rett ut.</p>
     </div>
+  </div>
+</section>
+
+<section class="block">
+  <p class="section-kicker">Ofte stilte spørsmål</p>
+  <h2 class="statement">Det andre pleier å lure på.</h2>
+  <div class="faq-group">
+      <details class="faq"><summary>Hvor mye tar dere?</summary><div class="svar"><p>Vi tar en avtalt andel av fortjenesten annonsene skaper. Dere beholder alltid mesteparten av overskuddet, og gir annonsene ingen fortjeneste, betaler dere ingenting til oss.</p></div></details>
+      <details class="faq"><summary>Hva skjer hvis annonsene går med tap i starten?</summary><div class="svar"><p>Annonsene betaler dere direkte til Google og Meta, og dere styrer budsjettet selv. Vår risiko er arbeidstiden: vi gjør oppsett, sporing, oppfølging og forbedringer uten å ta betalt for det. Gir ikke annonsene overskudd, får vi ingenting.</p></div></details>
+      <details class="faq"><summary>Er 3 000 kr nok til at Google lærer?</summary><div class="svar"><p>Det er nok til å komme i gang, men det tar lengre tid å samle data enn med et større budsjett. Derfor anbefaler vi å gi testen tre måneder. Ser vi tidlig at klikkene er dyre i deres bransje, tar vi en prat om hva som skal til.</p></div></details>
+      <details class="faq"><summary>Kjører dere Google, Meta eller begge?</summary><div class="svar"><p>Vi starter som regel med Google Ads. Der når vi folk som søker etter produktene deres akkurat nå, og det er ofte den raskeste veien til lønnsomhet med et lite budsjett. Når det fungerer, kan vi legge til Meta for å nå flere.</p></div></details>
+      <details class="faq"><summary>Hvem lager annonsene, og må vi bruke mye tid på det?</summary><div class="svar"><p>Vi setter opp kampanjer, tekster og struktur. Til Google henter vi produktbilder og informasjon fra nettbutikken. Til Meta bruker vi bildene dere allerede har, og ser vi at en video eller nye bilder kan løfte resultatene, sier vi fra om nøyaktig hva som trengs.</p></div></details>
+      <details class="faq"><summary>Hva skjer hvis vi går tom for varer?</summary><div class="svar"><p>Da setter vi annonsene for de varene på pause med en gang, så dere ikke betaler for klikk på utsolgte varer. Vet dere når varen kommer tilbake, kan forhåndsbestilling i nettbutikken være lurt, så dere ikke mister kundene.</p></div></details>
+      <details class="faq"><summary>Bruker dere rabatter og pågående salgstriks?</summary><div class="svar"><p>Nei. Vi lager aldri rabatter eller påstander dere ikke har bedt om. Målet er et langsiktig samarbeid der kundene får et godt førsteinntrykk av merkevaren deres.</p></div></details>
+      <details class="faq"><summary>Vi har prøvd Google Ads før, og det fungerte ikke. Hvorfor nå?</summary><div class="svar"><p>Når Google Ads ikke fungerer for en nettbutikk, skyldes det ofte feil sporing, budsjett som brukes på brede eller lite relevante søk, eller produkttitler som ikke matcher det folk søker etter. Forskjellen nå er at klarer ikke vi å gjøre det lønnsomt, betaler dere ingenting for jobben.</p></div></details>
+      <details class="faq"><summary>Hvorfor tar dere ikke oppstartskostnad? Hvor er haken?</summary><div class="svar"><p>Det er ingen hake, bare en annen modell. Mange byråer tar en fast månedspris uansett resultat. Vi tar heller risikoen selv: får vi det til, tjener dere penger og vil fortsette. Derfor er vi også nøye med hvem vi starter med, og sier ja bare når vi tror produktet og marginene er gode nok til at begge parter tjener på det.</p></div></details>
   </div>
 </section>
 
