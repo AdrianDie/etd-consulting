@@ -16,8 +16,8 @@ ETD står for Engineering & Technology Development. Selskapet har to deler: ETD 
 
 ETD jobber innen tre fagområder:
 
+- **Programvareutvikling:** full-stack-, frontend- og backend-utvikling, skyplattformer, AI-applikasjoner, maskinlæring, webapplikasjoner, mobilapper, low-code og no-code.
 - **Strategi og analyse:** prosessoptimalisering, digital transformasjon, dataanalyse og innsikt, optimering, AI-strategi og kartlegging.
-- **Teknologi:** full-stack-, frontend- og backend-utvikling, skyplattformer, AI-applikasjoner, maskinlæring, webapplikasjoner, mobilapper, low-code og no-code.
 - **Design:** UX og UI, webdesign, merkevare, grafisk design, tjenestedesign, prototyper, innsiktsarbeid, brukertesting og universell utforming.
 
 Typiske leveranser:
