@@ -1,6 +1,6 @@
 # ETD Consulting
 
-> ETD Consulting er et uavhengig konsulenthus i Stavanger, startet av Adrian Dietrichs. ETD hjelper norske bedrifter med å bli mer lønnsomme ved hjelp av AI og moderne teknologi, innen programvareutvikling, annonsering og strategi og analyse. ETD tilbyr også en gratis AI-workshop på 60 minutter for bedrifter i Stavanger-regionen.
+> ETD Consulting er et uavhengig konsulenthus i Stavanger, startet av Adrian Dietrichs. ETD hjelper norske bedrifter med å bli mer lønnsomme ved hjelp av AI og moderne teknologi, innen programvareutvikling, annonsering og strategi og analyse. ETD tilbyr også en AI-workshop på 60 minutter for bedrifter i Stavanger-regionen (ta kontakt for pris og bestilling).
 
 ETD står for Engineering & Technology Development. Selskapet har to deler: ETD Consulting (denne siden, IT- og AI-konsulentarbeid) og ETD Offshore (https://etdoffshore.no/).
 
@@ -30,9 +30,9 @@ Typiske leveranser:
 
 Samarbeidsformer: prosjektbasert (avgrenset prosjekt fra start til levering), rammeavtale (vedlikehold, videreutvikling, faglig sparring) eller teammedlem (en ETD-konsulent jobber i kundens team).
 
-## Gratis AI-workshop
+## AI-workshop
 
-60 minutter hos bedriften eller på Teams. Gratis for tre bedrifter i Stavanger-regionen, fra 12. oktober 2026. Ingen forkunnskaper trengs.
+60 minutter hos bedriften eller på Teams. For bedrifter i Stavanger-regionen. Ingen forkunnskaper trengs. Ta kontakt for pris og bestilling.
 
 - Kartlegger hvilke konkrete oppgaver (tilbud, rapporter, e-post, analyse) som kan løses raskere med AI i dag
 - Enkle, velprøvde verktøy og metoder de ansatte kan bruke samme dag
@@ -62,7 +62,7 @@ Adrian Dietrichs er dataingeniør. Han har jobbet som dataingeniør blant annet 
 - [Forside](https://etdconsulting.no/)
 - [Tjenester](https://etdconsulting.no/tjenester/)
 - [ETD Consulting: IT-konsulent for norske bedrifter](https://etdconsulting.no/consulting/)
-- [Gratis AI-workshop](https://etdconsulting.no/ai-workshop/)
+- [AI-workshop](https://etdconsulting.no/ai-workshop/)
 - [Slik vi jobber](https://etdconsulting.no/slik-vi-jobber/)
 - [Om oss](https://etdconsulting.no/om-oss/)
 - [Kontakt](https://etdconsulting.no/kontakt/)
