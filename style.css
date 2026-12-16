@@ -1115,6 +1115,7 @@ section.block, .page-hero { padding-left: max(24px, calc((100% - 1112px) / 2)); 
 .field ul { list-style: none; padding: 0; margin: 0; }
 .field li { padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--black); font-size: 15px; }
 .field li a { color: var(--indigo); }
+.field ul + p { margin-top: 24px; }
 @media (max-width: 900px) { .field-grid { grid-template-columns: 1fr; gap: 40px; } }
 
 /* Om oss: mindre portrett + tillitsfakta */
