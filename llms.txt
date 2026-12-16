@@ -1,6 +1,6 @@
 # ETD Consulting
 
-> ETD Consulting er et uavhengig konsulenthus i Stavanger, startet av Adrian Dietrichs. ETD hjelper norske bedrifter med å bli mer lønnsomme ved hjelp av AI og moderne teknologi, innen strategi og analyse, teknologi og design. ETD tilbyr også en gratis AI-workshop på 60 minutter for bedrifter i Stavanger-regionen.
+> ETD Consulting er et uavhengig konsulenthus i Stavanger, startet av Adrian Dietrichs. ETD hjelper norske bedrifter med å bli mer lønnsomme ved hjelp av AI og moderne teknologi, innen programvareutvikling, annonsering og strategi og analyse. ETD tilbyr også en gratis AI-workshop på 60 minutter for bedrifter i Stavanger-regionen.
 
 ETD står for Engineering & Technology Development. Selskapet har to deler: ETD Consulting (denne siden, IT- og AI-konsulentarbeid) og ETD Offshore (https://etdoffshore.no/).
 
@@ -16,9 +16,9 @@ ETD står for Engineering & Technology Development. Selskapet har to deler: ETD 
 
 ETD jobber innen tre fagområder:
 
-- **Programvareutvikling:** full-stack-, frontend- og backend-utvikling, skyplattformer, AI-applikasjoner, maskinlæring, webapplikasjoner, mobilapper, low-code og no-code.
+- **Programvareutvikling:** full-stack-, frontend- og backend-utvikling, skyplattformer, AI-applikasjoner, maskinlæring, nettsider og webdesign, UX og UI, webapplikasjoner, mobilapper, low-code og no-code. Mer: https://etdconsulting.no/programvareutvikling/
+- **Annonsering:** Google Ads og Meta-annonser som ETD setter opp og driver, og bare får betalt for når de gir fortjeneste. Mer: https://etdconsulting.no/annonsering/
 - **Strategi og analyse:** prosessoptimalisering, digital transformasjon, dataanalyse og innsikt, optimering, AI-strategi og kartlegging.
-- **Design:** UX og UI, webdesign, merkevare, grafisk design, tjenestedesign, prototyper, innsiktsarbeid, brukertesting og universell utforming.
 
 Typiske leveranser:
 
