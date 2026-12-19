@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velg passord: Nettsidekurs</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { display: ['Archivo', 'sans-serif'] },
+        colors: { ink: '#09090B', brand: '#2563EB' }
+      }}
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="/images/favicon-32.png" rel="shortcut icon" type="image/x-icon" />
+  <style>body { font-family: 'Inter', sans-serif; background: #FAFAFA; color: #09090B; }</style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center px-6 py-12">
+  <div class="w-full max-w-sm">
+
+    <div class="mb-8 text-center">
+      <span class="inline-flex items-center gap-2 bg-white border border-zinc-200 text-xs font-medium text-zinc-600 px-3 py-1.5 rounded-full shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-blue-600 inline-block"></span>
+        Nettsidekurs · ETD Consulting
+      </span>
+    </div>
+
+    <div id="viewForm">
+      <h1 id="formHeading" class="font-display font-extrabold text-3xl tracking-[-0.03em] text-ink mb-3 text-center">
+        Velg ditt passord
+      </h1>
+      <p id="formSubtext" class="text-zinc-500 text-sm mb-8 leading-relaxed text-center">
+        Velg et passord for å få tilgang til kurset.
+      </p>
+
+      <form id="pwForm" class="space-y-4">
+        <div>
+          <label class="block text-sm font-medium text-zinc-700 mb-1.5">E-post</label>
+          <input type="email" id="epostVis" disabled
+            class="w-full border border-zinc-200 rounded-xl px-4 py-3 text-sm bg-zinc-50 text-zinc-500" />
+        </div>
+        <div>
+          <label for="pw1" class="block text-sm font-medium text-zinc-700 mb-1.5">Passord</label>
+          <input type="password" id="pw1" autocomplete="new-password" placeholder="Minst 8 tegn"
+            class="w-full border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" autofocus />
+        </div>
+        <div>
+          <label for="pw2" class="block text-sm font-medium text-zinc-700 mb-1.5">Gjenta passord</label>
+          <input type="password" id="pw2" autocomplete="new-password" placeholder="Gjenta passordet"
+            class="w-full border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+        </div>
+
+        <div id="errorMsg" style="display:none;" class="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3"></div>
+
+        <button type="submit" id="submitBtn"
+          class="w-full bg-blue-600 text-white font-semibold py-3.5 px-6 rounded-xl hover:bg-blue-500 transition-colors text-sm">
+          Sett passord og start kurset
+        </button>
+      </form>
+    </div>
+
+    <div id="viewSuccess" style="display:none;" class="text-center">
+      <div class="text-5xl mb-4">✅</div>
+      <h2 class="font-display font-bold text-2xl text-ink mb-2">Passord satt!</h2>
+      <p class="text-zinc-500 text-sm mb-6">Du sendes videre til kurset…</p>
+    </div>
+
+    <div id="viewError" style="display:none;" class="text-center">
+      <div class="text-5xl mb-4">⚠️</div>
+      <h2 class="font-display font-bold text-2xl text-ink mb-2">Ugyldig lenke</h2>
+      <p class="text-zinc-500 text-sm"><span id="errorDetail">Lenken er ugyldig eller utløpt.</span><br>
+        Kontakt <a href="mailto:adrian@etdconsulting.no" class="underline">adrian@etdconsulting.no</a>.
+      </p>
+    </div>
+
+  </div>
+
+  <script>
+    var WORKER_URL = 'https://kurs-api.etdconsulting.no';
+
+    var params = new URLSearchParams(window.location.search);
+    var token  = params.get('token') || '';
+    var isReset = params.get('reset') === '1';
+
+    if (isReset) {
+      document.getElementById('formHeading').textContent  = 'Velg nytt passord';
+      document.getElementById('formSubtext').textContent  = 'Velg et nytt passord for kurset ditt.';
+      document.getElementById('submitBtn').textContent    = 'Sett nytt passord';
+    }
+
+    if (!token) {
+      document.getElementById('viewForm').style.display = 'none';
+      document.getElementById('viewError').style.display = 'block';
+    }
+
+    fetch(WORKER_URL + '/validate-token', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token: token, reset: isReset }),
+    })
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (!data.ok) {
+          if (data.error) {
+            document.getElementById('errorDetail').textContent = data.error;
+          }
+          document.getElementById('viewForm').style.display = 'none';
+          document.getElementById('viewError').style.display = 'block';
+          return;
+        }
+        document.getElementById('epostVis').value = data.email;
+      })
+      .catch(function() {
+        document.getElementById('viewForm').style.display = 'none';
+        document.getElementById('viewError').style.display = 'block';
+      });
+
+    async function pbkdf2Derive(password, salt) {
+      var enc = new TextEncoder();
+      var keyMaterial = await crypto.subtle.importKey(
+        'raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']
+      );
+      var bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt: enc.encode(salt), iterations: 100000, hash: 'SHA-256' },
+        keyMaterial, 256
+      );
+      return Array.from(new Uint8Array(bits)).map(function(b) { return b.toString(16).padStart(2,'0'); }).join('');
+    }
+
+    document.getElementById('pwForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      var btn    = document.getElementById('submitBtn');
+      var errMsg = document.getElementById('errorMsg');
+      var email  = document.getElementById('epostVis').value.toLowerCase().trim();
+      var pw1    = document.getElementById('pw1').value;
+      var pw2    = document.getElementById('pw2').value;
+
+      errMsg.style.display = 'none';
+
+      if (pw1.length < 8) {
+        errMsg.textContent = 'Passordet må være minst 8 tegn.';
+        errMsg.style.display = 'block';
+        return;
+      }
+      if (pw1 !== pw2) {
+        errMsg.textContent = 'Passordene er ikke like.';
+        errMsg.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Setter passord…';
+
+      try {
+        var hash         = await pbkdf2Derive(pw1, email.toLowerCase());
+        var sessionToken = await pbkdf2Derive(pw1 + '\x00session', email.toLowerCase());
+        var endpoint = isReset ? '/reset-password' : '/set-password';
+        var res  = await fetch(WORKER_URL + endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, token: token, hash: hash }),
+        });
+        var data = await res.json();
+
+        if (res.ok && data.ok) {
+          document.getElementById('viewForm').style.display = 'none';
+          document.getElementById('viewSuccess').style.display = 'block';
+          localStorage.setItem('kurs_auth_v3', JSON.stringify({ email: email, token: sessionToken }));
+          setTimeout(function() { window.location.replace('/kurs/'); }, 2000);
+        } else {
+          errMsg.textContent = data.error || 'Noe gikk galt. Prøv igjen.';
+          errMsg.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Sett passord og start kurset';
+        }
+      } catch(err) {
+        errMsg.textContent = 'Noe gikk galt. Sjekk internettforbindelsen.';
+        errMsg.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Sett passord og start kurset';
+      }
+    });
+  </script>
+</body>
+</html>

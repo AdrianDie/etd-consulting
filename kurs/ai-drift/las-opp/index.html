@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI-drift: lås opp</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { display: ['Inter','sans-serif'], body: ['Inter','sans-serif'] },
+      colors: { ink: '#09090B', brand: '#0339f8', navy: '#0B1F4A' }
+    }}}
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="/images/favicon-32.png" rel="shortcut icon" type="image/x-icon" />
+  <script src="/kurs/auth.js?v=2"></script>
+  <style>
+    body{font-family:'Inter',sans-serif;background:#000;color:#fff}
+
+    /* Storm-inspirert mørkt tema */
+    .st-display{font-family:'Inter',sans-serif;font-weight:700;letter-spacing:-0.02em}
+    .st-hero{background:radial-gradient(130% 95% at 50% -10%, #121826 0%, #090c14 52%, #050608 100%);}
+    .st-glow{position:absolute;inset:0;pointer-events:none;
+      background:
+        radial-gradient(72% 60% at 50% 34%, rgba(91,108,255,0.22), transparent 76%),
+        radial-gradient(60% 45% at 50% -8%, rgba(59,80,255,0.12), transparent 70%),
+        radial-gradient(55% 50% at 100% 0%, rgba(255,255,255,0.04), transparent 60%),
+        radial-gradient(55% 55% at 0% 15%, rgba(255,255,255,0.03), transparent 62%);}
+    .st-noise{position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0.06;mix-blend-mode:overlay;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+    .st-swirl{position:absolute;left:50%;top:-160px;width:1500px;max-width:170%;height:560px;
+      transform:translateX(-50%) rotate(-6deg);border-radius:50%;
+      border:1px solid rgba(120,140,255,0.08);pointer-events:none}
+    .st-swirl::after{content:"";position:absolute;inset:80px 140px;border-radius:50%;border:1px solid rgba(255,255,255,0.04)}
+    .st-bg-left,.st-bg-right{position:absolute;top:0;height:100%;max-height:1000px;width:auto;opacity:1;filter:brightness(1.5) contrast(1.05);pointer-events:none;z-index:0}
+    .st-bg-left{left:0}
+    .st-bg-right{right:0}
+    .st-eyebrow{color:#5b6cff;font-weight:600;font-size:.875rem;letter-spacing:.01em}
+    .announce{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.10);border-radius:999px}
+    .st-card{background:#0e0e12;border:1px solid rgba(255,255,255,0.06);border-radius:1.5rem}
+    .st-btn-white{background:#fff;color:#000;transition:transform .2s ease,box-shadow .2s ease}
+    .st-btn-white:hover{transform:translateY(-1px);box-shadow:0 14px 40px -10px rgba(255,255,255,0.25)}
+    .st-btn-dark{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.12);color:#fff;transition:background .2s ease}
+    .st-btn-dark:hover{background:rgba(255,255,255,0.10)}
+    .laast-kort{position:relative}
+    .laast-kort .innhold{filter:blur(0.4px);opacity:0.85}
+    @media (prefers-reduced-motion: reduce){.st-btn-white:hover{transform:none}}
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="st-hero relative overflow-hidden">
+    <div class="st-glow" aria-hidden="true"></div>
+    <div class="st-noise" aria-hidden="true"></div>
+    <img src="bakgrunn/hero-right.svg" alt="" class="st-bg-left" aria-hidden="true">
+    <img src="bakgrunn/hero-left.svg" alt="" class="st-bg-right" aria-hidden="true">
+    <div class="relative z-10 max-w-4xl mx-auto px-6 pt-8 pb-20 md:pt-10 md:pb-28">
+      <a href="/kurs/" class="text-sm font-medium text-white/50 hover:text-white transition-colors">← Tilbake til kurset</a>
+
+      <div class="text-center max-w-3xl mx-auto mt-14 md:mt-20">
+        <h1 class="st-display text-4xl sm:text-5xl md:text-[3.5rem] leading-[1.05] text-white mb-5">
+          Spar timer hver uke.<br>La AI ta det kjedelige.
+        </h1>
+        <p class="text-base md:text-lg text-white/50 leading-relaxed max-w-2xl mx-auto mb-7">
+          Ferdige oppskrifter som viser deg, steg for steg, hvordan du får kundesvar, tilbud, faktura, booking og
+          markedsføring til nesten å gjøre seg selv. Kopier, lim inn, ferdig på minutter. Ingen teknisk kunnskap,
+          og det funker uansett bransje.
+        </p>
+
+        <!-- Verdi-strip -->
+        <div id="verdiStrip" class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-white/50 mb-9"></div>
+
+        <!-- CTA -->
+        <div id="betalKnapper" class="flex flex-col sm:flex-row gap-3 justify-center mb-4"></div>
+        <button onclick="meldInteresse(this)" id="interesseBtn"
+          class="text-sm text-white/50 underline hover:text-white transition-colors">
+          Eller meld interesse, så tar vi kontakt
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HVA DU FÅR -->
+  <section class="max-w-5xl mx-auto px-6 py-16 md:py-24">
+    <div class="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+      <p class="st-eyebrow mb-3">Dette låser du opp</p>
+      <h2 class="st-display text-3xl md:text-[2.75rem] text-white leading-tight mb-4">
+        En hel verktøykasse, klar til bruk.
+      </h2>
+      <p class="text-white/50 leading-relaxed">
+        Hver modul tar deg gjennom ett konkret område, fra første oppsett til at det går nesten av seg selv.
+        Du trenger ingen teknisk bakgrunn.
+      </p>
+    </div>
+
+    <div id="modulGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+    <!-- KOMMER SNART -->
+    <div class="mt-16">
+      <div class="flex items-center gap-3 mb-5">
+        <p class="text-xs font-semibold tracking-widest uppercase text-white/40">Kommer snart</p>
+        <span class="h-px flex-1 bg-white/10"></span>
+      </div>
+      <div id="kommerSnartGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      <p class="text-xs text-white/40 mt-4">Seksjonen utvides jevnlig. Nye moduler blir automatisk tilgjengelige for deg når du først har låst opp.</p>
+    </div>
+  </section>
+
+  <!-- AVSLUTTENDE CTA -->
+  <section class="relative overflow-hidden border-t border-white/5">
+    <div class="st-glow" aria-hidden="true"></div>
+    <div class="relative max-w-3xl mx-auto px-6 py-20 md:py-28 text-center">
+      <p class="st-eyebrow mb-3">Én betaling</p>
+      <h2 class="st-display text-3xl md:text-[2.75rem] text-white mb-4">Alt låst opp, for godt.</h2>
+      <p class="text-white/50 leading-relaxed mb-10 max-w-xl mx-auto">
+        Du får hele seksjonen nå, og hver nye modul vi legger til senere, uten å betale igjen.
+        Akkurat som resten av kurset: du eier tilgangen. Fra ETD Consulting, de samme som bygde nettsiden din.
+      </p>
+
+      <div class="st-card max-w-md mx-auto p-8">
+        <div class="flex items-baseline justify-center gap-2 mb-7">
+          <span class="st-display text-5xl text-white">790 kr</span>
+          <span class="text-white/50 text-lg">engangs</span>
+        </div>
+        <div id="betalKnapperBunn" class="flex flex-col sm:flex-row gap-3 justify-center"></div>
+      </div>
+
+      <p class="text-sm text-white/40 mt-8">Spørsmål? <a href="mailto:adrian@etdconsulting.no" class="underline hover:text-white/70">adrian@etdconsulting.no</a></p>
+    </div>
+  </section>
+
+  <script src="/kurs/ai-drift/moduler.js?v=20260818"></script>
+  <script>
+    // Betalingslenkene dine. Opprettes i Stripe/Vipps (se planens Task 8).
+    // La en stå tom ('') for å skjule den knappen.
+    var STRIPE_LENKE = ''; // f.eks. 'https://buy.stripe.com/xxxxxxxx'
+    var VIPPS_LENKE  = ''; // f.eks. 'https://vipps.no/...' (Vipps Go betalingslenke)
+
+    // «Kommer snart»-moduler. Behold KUN de du faktisk skal lage.
+    // Tom liste ([]) skjuler hele Kommer snart-raden.
+    var KOMMER_SNART = [
+      { tittel: 'AI som svarer på telefonen', desc: 'La en AI-assistent ta unna enkle henvendelser når du ikke rekker.' },
+      { tittel: 'Selg mer i nettbutikken', desc: 'Produkttekster og kampanjer skrevet av AI, tilpasset kundene dine.' },
+      { tittel: 'Forstå tallene dine', desc: 'La AI lese regnskapet og forklare hva du bør gjøre.' },
+      { tittel: 'AI som rydder innboksen din', desc: 'Få e-postene sortert, oppsummert og besvart, uten å drukne.' },
+      { tittel: 'Planlegg uka på autopilot', desc: 'La AI sette opp lister, ruter og oppgaver, så du slipper å holde alt i hodet.' },
+    ];
+
+    var s = window.kursSession || {};
+    var epost = s.email || '';
+    var moduler = window.AI_DRIFT_MODULER || [];
+
+    // Verdi-strip (ekte tall)
+    (function () {
+      var strip = document.getElementById('verdiStrip');
+      var punkter = [
+        moduler.length + ' moduler, mer på vei',
+        'Ferdige prompts å kopiere',
+        'Klar til bruk på minutter',
+        'Funker i alle bransjer'
+      ];
+      punkter.forEach(function (p) {
+        var el = document.createElement('span');
+        el.className = 'inline-flex items-center gap-2';
+        el.innerHTML = '<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#6EE7B7" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>' + p;
+        strip.appendChild(el);
+      });
+    })();
+
+    function laasIkon() {
+      return '<svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>';
+    }
+
+    // Låste modulkort
+    (function () {
+      var grid = document.getElementById('modulGrid');
+      moduler.forEach(function (m, i) {
+        var kort = document.createElement('div');
+        kort.className = 'laast-kort st-card p-6';
+        kort.innerHTML =
+          '<div class="flex items-center gap-3 mb-3">' +
+            '<span class="text-xs text-white/40 font-mono">' + String(i + 1).padStart(2, '0') + '</span>' +
+            '<span class="ml-auto inline-flex items-center gap-1 text-xs font-medium text-white/40">' + laasIkon() + 'Låst</span>' +
+          '</div>' +
+          '<div class="innhold">' +
+            '<h3 class="st-display text-lg text-white mb-2 leading-snug"></h3>' +
+            '<p class="text-sm text-white/55 leading-relaxed"></p>' +
+            '<span class="mt-3 inline-block text-xs text-white/40">~' + (m.min || 6) + ' min</span>' +
+          '</div>';
+        kort.querySelector('h3').textContent = m.tittel;
+        kort.querySelector('p').textContent = m.desc;
+        grid.appendChild(kort);
+      });
+    })();
+
+    // Kommer snart-kort
+    (function () {
+      var rad = document.getElementById('kommerSnartGrid').parentElement;
+      if (!KOMMER_SNART.length) { rad.style.display = 'none'; return; }
+      var grid = document.getElementById('kommerSnartGrid');
+      KOMMER_SNART.forEach(function (m) {
+        var kort = document.createElement('div');
+        kort.className = 'rounded-3xl border border-dashed border-white/12 bg-white/[0.02] p-6';
+        kort.innerHTML =
+          '<div class="flex items-center gap-3 mb-3">' +
+            '<span class="inline-flex items-center gap-1 text-xs font-medium text-amber-300 bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded-full">Kommer snart</span>' +
+          '</div>' +
+          '<h3 class="st-display text-lg text-white/70 mb-2 leading-snug"></h3>' +
+          '<p class="text-sm text-white/45 leading-relaxed"></p>';
+        kort.querySelector('h3').textContent = m.tittel;
+        kort.querySelector('p').textContent = m.desc;
+        grid.appendChild(kort);
+      });
+    })();
+
+    // Betalingsknapper (gjenbrukt i hero og bunn)
+    function byggBetalKnapper(container, midtstill) {
+      if (STRIPE_LENKE) {
+        var url = STRIPE_LENKE + (STRIPE_LENKE.indexOf('?') === -1 ? '?' : '&') +
+          'prefilled_email=' + encodeURIComponent(epost) +
+          '&client_reference_id=' + encodeURIComponent(epost);
+        var a = document.createElement('a');
+        a.href = url;
+        a.className = 'st-btn-white inline-flex items-center justify-center gap-2 font-semibold px-6 py-3 rounded-2xl text-sm';
+        a.textContent = 'Betal med kort, lås opp';
+        container.appendChild(a);
+      }
+      if (VIPPS_LENKE) {
+        var v = document.createElement('a');
+        v.href = VIPPS_LENKE;
+        v.className = 'inline-flex items-center justify-center gap-2 bg-[#ff5b24] text-white font-semibold px-6 py-3 rounded-2xl text-sm hover:brightness-110 transition';
+        v.textContent = 'Betal med Vipps';
+        container.appendChild(v);
+      }
+      if (!STRIPE_LENKE && !VIPPS_LENKE && !midtstill) {
+        var ib = document.getElementById('interesseBtn');
+        ib.className = 'st-btn-white inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-2xl text-sm';
+        ib.textContent = 'Meld interesse, jeg vil låse opp';
+      }
+      if (!STRIPE_LENKE && !VIPPS_LENKE && midtstill) {
+        var b = document.createElement('button');
+        b.onclick = function () { meldInteresse(b); };
+        b.className = 'st-btn-white inline-flex items-center gap-2 font-semibold px-6 py-3 rounded-2xl text-sm';
+        b.textContent = 'Meld interesse, få betalingslenka';
+        container.appendChild(b);
+      }
+    }
+    byggBetalKnapper(document.getElementById('betalKnapper'), false);
+    byggBetalKnapper(document.getElementById('betalKnapperBunn'), true);
+
+    function meldInteresse(btn) {
+      btn = btn || document.getElementById('interesseBtn');
+      if (btn.disabled) return;
+      btn.disabled = true; btn.textContent = 'Sender…';
+      fetch('https://formsubmit.co/ajax/adrian@dmarketing.no', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ _subject: 'AI-drift, ny interessent', email: epost || 'ukjent', melding: 'Kursdeltaker vil låse opp AI-drift-seksjonen.' })
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        if (String(d.success) === 'false') throw new Error();
+        btn.textContent = 'Sendt! Vi tar kontakt';
+      }).catch(function () {
+        btn.disabled = false; btn.textContent = 'Noe gikk galt, send e-post til adrian@etdconsulting.no';
+      });
+    }
+  </script>
+</body>
+</html>

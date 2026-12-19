@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logg inn: Nettsidekurs</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        fontFamily: { display: ['Archivo', 'sans-serif'] },
+        colors: { ink: '#09090B', brand: '#2563EB', navy: '#0B1F4A' }
+      }}
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="/images/favicon-32.png" rel="shortcut icon" type="image/x-icon" />
+  <style>
+    body { font-family: 'Inter', sans-serif; background: #FAFAFA; color: #09090B; }
+    .font-display { font-family: 'Archivo', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center px-6 py-12">
+  <div class="w-full max-w-sm">
+
+    <div class="mb-8 text-center">
+      <a href="/" class="text-sm font-medium text-zinc-500 hover:text-blue-600 transition-colors">
+        ← ETD Consulting
+      </a>
+    </div>
+
+    <div class="mb-5 text-center">
+      <span class="inline-flex items-center gap-2 bg-white border border-zinc-200 text-xs font-medium text-zinc-600 px-3 py-1.5 rounded-full shadow-sm">
+        <span class="w-1.5 h-1.5 rounded-full bg-blue-600 inline-block"></span>
+        Nettsidekurs · 12 moduler
+      </span>
+    </div>
+
+    <h1 class="font-display font-extrabold text-3xl tracking-[-0.03em] text-ink mb-3 text-center">
+      Logg inn for å fortsette
+    </h1>
+    <p class="text-zinc-500 text-sm mb-8 leading-relaxed text-center">
+      Kurset er kun tilgjengelig for kunder av ETD Consulting.
+    </p>
+
+    <form id="loginForm" class="space-y-4">
+      <div>
+        <label for="epost" class="block text-sm font-medium text-zinc-700 mb-1.5">E-post</label>
+        <input type="email" id="epost" autocomplete="email" placeholder="din@epost.no"
+          class="w-full border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+          autofocus />
+      </div>
+      <div>
+        <label for="passord" class="block text-sm font-medium text-zinc-700 mb-1.5">Passord</label>
+        <input type="password" id="passord" autocomplete="current-password" placeholder="Ditt passord"
+          class="w-full border border-zinc-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" />
+      </div>
+
+      <div id="errorMsg" style="display:none;" class="bg-red-50 border border-red-200 text-red-700 text-sm rounded-lg px-4 py-3">
+        Feil e-post eller passord. Prøv igjen.
+      </div>
+
+      <button type="submit" id="submitBtn"
+        class="w-full bg-blue-600 text-white font-semibold py-3.5 px-6 rounded-xl hover:bg-blue-500 active:bg-blue-700 transition-colors text-sm">
+        Logg inn
+      </button>
+    </form>
+
+    <p class="mt-5 text-center">
+      <a href="/kurs/glemt-passord/" class="text-sm text-zinc-400 hover:text-blue-600 transition-colors">
+        Glemt passordet?
+      </a>
+    </p>
+
+    <p class="mt-4 text-xs text-zinc-400 leading-relaxed text-center">
+      Har du ikke fått tilgang?<br>
+      Kontakt: <a href="mailto:adrian@etdconsulting.no" class="underline hover:text-zinc-600">adrian@etdconsulting.no</a>
+    </p>
+  </div>
+
+  <script>
+    var WORKER_URL = 'https://kurs-api.etdconsulting.no';
+    var TOKEN_KEY  = 'kurs_auth_v3';
+
+    try {
+      var stored = JSON.parse(localStorage.getItem(TOKEN_KEY) || 'null');
+      if (stored && stored.token && !/^[a-f0-9]{64}$/.test(stored.token)) {
+        localStorage.removeItem(TOKEN_KEY);
+      }
+    } catch(e) {}
+
+    async function pbkdf2Derive(password, salt) {
+      var enc = new TextEncoder();
+      var keyMaterial = await crypto.subtle.importKey(
+        'raw', enc.encode(password), 'PBKDF2', false, ['deriveBits']
+      );
+      var bits = await crypto.subtle.deriveBits(
+        { name: 'PBKDF2', salt: enc.encode(salt), iterations: 100000, hash: 'SHA-256' },
+        keyMaterial, 256
+      );
+      return Array.from(new Uint8Array(bits)).map(function(b) { return b.toString(16).padStart(2,'0'); }).join('');
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      var btn    = document.getElementById('submitBtn');
+      var errMsg = document.getElementById('errorMsg');
+      var email  = document.getElementById('epost').value.toLowerCase().trim();
+      var pw     = document.getElementById('passord').value;
+
+      if (!email || !pw) return;
+
+      btn.disabled = true;
+      btn.textContent = 'Sjekker…';
+      errMsg.style.display = 'none';
+
+      try {
+        var authHash = await pbkdf2Derive(pw, email.toLowerCase());
+        var res = await fetch(WORKER_URL + '/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, hash: authHash }),
+        });
+        var data = await res.json();
+
+        if (data.ok) {
+          var sessionToken = await pbkdf2Derive(pw + '\x00session', email.toLowerCase());
+          localStorage.setItem(TOKEN_KEY, JSON.stringify({
+            email: email,
+            token: sessionToken,
+            hash: authHash,
+            entitlements: data.entitlements || [],
+            loginAt: Date.now()
+          }));
+          window.location.replace('/kurs/');
+        } else {
+          errMsg.textContent = data.error || 'Feil e-post eller passord.';
+          errMsg.style.display = 'block';
+          btn.disabled = false;
+          btn.textContent = 'Logg inn';
+          if (data.code === 'wrong_password') {
+            document.getElementById('passord').value = '';
+            document.getElementById('passord').focus();
+          } else {
+            document.getElementById('epost').focus();
+          }
+        }
+      } catch(err) {
+        errMsg.textContent = 'Noe gikk galt. Sjekk internettforbindelsen og prøv igjen.';
+        errMsg.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = 'Logg inn';
+      }
+    });
+  </script>
+</body>
+</html>
