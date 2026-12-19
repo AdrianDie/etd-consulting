@@ -1,0 +1,89 @@
+/* Kursets uttrykk, samme som etdconsulting.no: serif-overskrifter, rette hjørner, navy/indigo/cyan.
+   Ligger oppå Tailwind-klassene på sidene, derfor !important. */
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&display=swap');
+:root { --ink: #333; --navy: #051c2c; --indigo: #2251ff; --cyan: #00a9f4; --line: #ccc; --off: #f5f5f3; --sans: "Public Sans", "Helvetica Neue", Arial, sans-serif; --serif: "Source Serif 4", Georgia, serif; }
+
+*, *::before, *::after { border-radius: 0 !important; box-shadow: none !important; }
+body { background: #fff !important; color: var(--ink) !important; font-family: var(--sans) !important; font-weight: 300; }
+button, input, .font-display, .badge, svg text, [style*="Archivo"], [style*="Inter"], .step-num, .ov-title, .ov-num, .ov-time, .track-btn__name, .track-toggle__intro, .spor-label { font-family: var(--sans) !important; }
+h1, h2, h1.font-display, h2.font-display, .prose-custom h2 { font-family: var(--serif) !important; font-weight: 300 !important; letter-spacing: 0 !important; line-height: 1.15 !important; }
+h3, .prose-custom h3, .step-content h3 { font-family: var(--sans) !important; font-weight: 500 !important; letter-spacing: 0 !important; color: #000; }
+:where(h1, h2) { color: #000; }
+strong, b { font-weight: 600 !important; }
+.prose-custom p, .prose-custom li, .step-content p, .step-content li { color: var(--ink); }
+.text-blue-600, .text-brand, .prose-custom a:not([style*="background"]), .step-content a:not([style*="background"]) { color: var(--indigo) !important; }
+.text-ink { color: #000 !important; }
+.bg-blue-600, .bg-brand { background: var(--indigo) !important; }
+
+/* Topplinje */
+.kurs-topp { border-bottom: 1px solid var(--line); background: #fff; }
+.kurs-topp > div { max-width: 1160px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.kurs-topp a { color: #000; text-decoration: none; font-size: 15px; font-weight: 400; }
+.kurs-topp a:hover { color: var(--indigo); }
+.kurs-merke { font-family: var(--serif); font-size: 20px; }
+.kurs-topp img { height: 38px; width: auto; display: block; }
+
+/* Mørk topp på hver side */
+body > header { background: var(--navy) !important; border: 0 !important; color: #fff; }
+body > header > div { background: none !important; }
+body > header h1, body > header h1.text-ink { color: #fff !important; font-size: clamp(36px, 5vw, 52px) !important; }
+body > header .text-ink { color: #fff !important; }
+body > header p { color: #d7dee6 !important; }
+body > header a, body > header span { color: #d7dee6 !important; background: none !important; border-color: rgba(255,255,255,.3) !important; }
+body > header .text-blue-600, body > header .badge { color: var(--cyan) !important; }
+
+/* Steg: sort strek øverst og tynt tall, som på ETD-siden */
+.step { background: none !important; border: 0 !important; border-top: 2px solid #000 !important; padding: 24px 0 32px !important; margin: 0 !important; }
+.step-num { font-family: var(--serif) !important; font-weight: 300 !important; font-size: 30px !important; color: var(--indigo) !important; }
+.ov-badge { background: none !important; border: 1px solid var(--indigo); }
+.ov-num { font-weight: 400 !important; color: var(--indigo) !important; }
+
+/* Infobokser */
+.callout, .track-toggle, .host-toggle { background: var(--off) !important; border: 0 !important; border-left: 3px solid var(--indigo) !important; }
+.callout p, .callout li { color: var(--ink) !important; }
+.callout-warn { border-left-color: #d97706 !important; }
+.callout-ok { border-left-color: #16a34a !important; }
+
+/* Valgknapper */
+.track-btn { background: #fff !important; border: 1px solid var(--line) !important; padding: 20px !important; }
+.track-btn:hover, .track-btn--active { border-color: var(--indigo) !important; }
+.track-btn--active { box-shadow: inset 0 0 0 1px var(--indigo) !important; }
+.track-btn__name { color: #000 !important; font-weight: 500 !important; font-size: 18px !important; }
+.track-btn__sub { color: var(--ink) !important; font-size: 15px !important; }
+.spor-block { background: #fff !important; border: 1px solid var(--line) !important; }
+.spor-label { color: var(--indigo) !important; }
+
+/* Knapper */
+button[type="button"][onclick^="kopier"], .kurs-knapp, #submitBtn, #transfer-btn { background: var(--cyan) !important; color: #000 !important; font-weight: 500 !important; border: 0 !important; }
+button[type="button"][onclick^="kopier"]:hover, .kurs-knapp:hover, #submitBtn:hover, #transfer-btn:hover { background: var(--indigo) !important; color: #fff !important; }
+
+/* Bunn */
+body > footer { background: var(--navy) !important; }
+.ai-drift-band { background: var(--navy) !important; }
+
+/* Forsiden */
+body > header.dot-grid .text-center { text-align: left !important; max-width: 1072px !important; }
+body > header.dot-grid .mx-auto p, body > header.dot-grid p.mx-auto { margin-left: 0 !important; }
+body > header.dot-grid .inline-flex { background: none !important; border: 0 !important; padding: 0 !important; color: var(--cyan) !important; font-size: 14px !important; font-weight: 500 !important; text-transform: uppercase; letter-spacing: .06em; }
+body > header.dot-grid .inline-flex span { display: none !important; }
+a.bg-blue-600 h2 { color: #fff !important; }
+a.bg-blue-600:hover { background: var(--navy) !important; }
+details a.group { background: var(--off) !important; border: 0 !important; }
+details a.group > span:first-child { background: var(--navy) !important; }
+details a.group > svg { color: var(--indigo) !important; }
+a.module-card { border: 0 !important; border-top: 2px solid #000 !important; padding: 20px 0 28px !important; }
+
+/* Enkeltsider */
+.text-zinc-400 { color: #6b7280 !important; }
+body.morkt { background: var(--navy) !important; color: #fff !important; }
+body.morkt h2, body.morkt h3 { color: #fff; }
+#progress-area { border: 0 !important; background: rgba(255,255,255,.08) !important; }
+#progress-area .text-emerald-600 { color: var(--cyan) !important; }
+.bento-cell--cobalt h3 { color: #fff !important; }
+.prose-custom .bento-cell--cobalt p { color: #d7dee6 !important; }
+.bento-cell--cobalt, .step-flag { background: var(--navy) !important; }
+.step-card--highlight { border-color: var(--indigo) !important; }
+.step-card .step-num { background: none !important; justify-content: flex-start !important; }
+#progress-area .text-zinc-400 { color: #d7dee6 !important; }
+
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
