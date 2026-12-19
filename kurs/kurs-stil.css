@@ -112,6 +112,7 @@ body.morkt h2, body.morkt h3 { color: #fff; }
 .lop-knapper button { text-align: left; padding: 24px; background: #fff; border: 1px solid #8a8a8a; cursor: pointer; display: flex; flex-direction: column; gap: 6px; color: var(--ink); font-weight: 300; }
 .lop-knapper strong { font-size: 20px; color: #000; font-weight: 500 !important; }
 .lop-knapper b { color: var(--indigo); font-weight: 500 !important; }
+.lop-knapper em { margin-top: auto; padding-top: 10px; font-style: normal; font-weight: 500; color: #000; }
 .lop-knapper button:hover, .lop-knapper button[aria-pressed="true"] { border-color: var(--indigo); outline: 2px solid var(--indigo); outline-offset: -2px; }
 @media (max-width: 640px) { .lop-knapper, .lop-rutenett { grid-template-columns: 1fr; } .lop-rutenett { gap: 12px; } .lop-start { padding: 24px 20px; } .lop-kort { padding: 20px; } }
 @media (prefers-reduced-motion: reduce) { .lop-kort { transition: none; } .lop-kort:hover { transform: none; } }
