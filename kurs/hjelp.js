@@ -4,7 +4,7 @@
   var s = window.kursSession;
   if (!s || document.getElementById('kurs-hjelp')) return;
   var API = 'https://kurs-api.etdconsulting.no';
-  var STARTTID = 8; // sekunder en kaldstart vanligvis tar
+  var STARTTID = 3; // sekunder en kaldstart vanligvis tar
   var LAGER = 'kurs_hjelp_v1';
   var side = (location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).slice(1).pop()) || '';
 
