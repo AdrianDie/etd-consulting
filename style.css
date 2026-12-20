@@ -1156,3 +1156,27 @@ section.block, .page-hero { padding-left: max(24px, calc((100% - 1112px) / 2)); 
 .navy .navy-link { color: #fff; border-bottom: 1px solid var(--cyan); }
 .contact-direct { margin: 0 0 32px; }
 .contact-direct a { white-space: nowrap; margin-right: 12px; }
+
+/* Bilder på tjenestesidene */
+.page-hero.med-bilde { position: relative; overflow: hidden; }
+.hero-bilde { position: absolute; background: center / cover no-repeat; }
+.hero-bilde::before { content: ""; position: absolute; inset: 0 0 0 -1px; }
+@media (min-width: 1001px) {
+  .page-hero.med-bilde { padding-top: 110px; padding-bottom: 96px; }
+  .hero-bilde { top: 0; right: 0; bottom: 0; width: 42%; }
+  .hero-bilde::before { background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 2%, rgba(5,28,44,0) 45%); }
+  .page-hero.med-bilde h1, .page-hero.med-bilde p.lead { max-width: min(600px, 56%); }
+}
+@media (max-width: 1000px) {
+  .page-hero.med-bilde { padding-bottom: 280px; }
+  .hero-bilde { left: 0; right: 0; bottom: 0; height: 230px; }
+}
+.band-tekst { margin-top: 32px; }
+.band-tekst p { margin: 0 0 18px; }
+.feature-band.navy { background: var(--navy); color: #fff; align-items: stretch; }
+.feature-band.navy .feature-text { align-self: center; }
+.feature-band.navy h2 { color: #fff; }
+@media (min-width: 1001px) {
+  .feature-band.omvendt .feature-media { order: 2; }
+  .feature-band.omvendt .feature-text { padding: 96px 72px 96px max(24px, calc((100vw - 1112px) / 2)); }
+}
