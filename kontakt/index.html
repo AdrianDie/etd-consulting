@@ -79,7 +79,7 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
   btn.disabled = true;
   function show(id) { form.style.display = 'none'; document.getElementById(id).style.display = 'block'; }
   var xhr = new XMLHttpRequest();
-  xhr.open('POST', 'https://formsubmit.co/ajax/adrian@dmarketing.no');
+  xhr.open('POST', 'https://kurs-api.etdconsulting.no/skjema');
   xhr.setRequestHeader('Accept', 'application/json');
   xhr.onload = function () {
     var ok = xhr.status >= 200 && xhr.status < 300;
