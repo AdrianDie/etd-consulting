@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=12">
+<link rel="stylesheet" href="../style.css?v=24">
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 <link rel="icon" type="image/png" href="../images/favicon-32.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
@@ -33,12 +33,10 @@
   <div class="header-inner">
     <a href="../" class="logo"><img src="../images/logo.svg" alt="ETD – Engineering &amp; Technology Development" class="logo-img" width="288" height="110"></a>
     <nav class="main-nav">
-      <a href="../tjenester/">Tjenester</a>
-      <a href="../ai-workshop/">AI-workshop</a>
+      <a href="../annonsering/">Annonsering</a>
+      <a href="../programvareutvikling/">Programvareutvikling</a>
       <a href="../slik-vi-jobber/">Slik vi jobber</a>
-      <a href="../innsikt/">Innsikt</a>
       <a href="../om-oss/">Om oss</a>
-      <a href="../en/contact/" hreflang="en" lang="en">English</a>
       <a href="../kontakt/" class="btn-cta">Ta kontakt</a>
     </nav>
     <button class="hamburger" aria-label="Meny" aria-expanded="false"><span></span><span></span><span></span></button>
@@ -53,6 +51,7 @@
 
 <section class="block">
   <div class="contact-wrap">
+    <p class="contact-direct">Vil dere heller ringe eller sende e-post? <a href="tel:+4793439278">934 39 278</a> <a href="mailto:post@etdconsulting.no">post@etdconsulting.no</a></p>
     <form class="contact-form" id="contact-form">
       <input type="hidden" name="_subject" value="Ny henvendelse fra etdconsulting.no">
       <input type="hidden" name="_template" value="table">
@@ -62,7 +61,7 @@
       <label class="field"><span>E-post <em>*</em></span><input type="email" name="Epost" autocomplete="email" required></label>
       <label class="field"><span>Telefon</span><input type="tel" name="Telefon" autocomplete="tel"></label>
       <label class="field"><span>Bedrift</span><input type="text" name="Bedrift" autocomplete="organization"></label>
-      <label class="field"><span>Gjelder</span><select name="Gjelder"><option>ETD Consulting</option><option>Annonsering</option><option>AI-workshop</option><option>Bli konsulent</option><option>Annet</option></select></label>
+      <label class="field"><span>Gjelder</span><select name="Gjelder"><option value="">Velg tema</option><option>Annonsering</option><option>Programvareutvikling</option><option>AI-workshop</option><option>Bli konsulent</option><option>Annet</option></select></label>
       <label class="field"><span>Melding <em>*</em></span><textarea name="Melding" required></textarea></label>
       <button type="submit" id="submit-btn">Send melding</button>
       <p class="form-note">Vi bruker opplysningene kun til å svare deg.</p>
@@ -72,6 +71,13 @@
   </div>
 </section>
 <script>
+(function () {
+  var gjelder = new URLSearchParams(location.search).get('gjelder');
+  if (!gjelder) return;
+  Array.prototype.forEach.call(document.querySelector('select[name="Gjelder"]').options, function (o) {
+    if (o.text.toLowerCase() === gjelder.toLowerCase()) o.selected = true;
+  });
+})();
 document.getElementById('contact-form').addEventListener('submit', function (e) {
   e.preventDefault();
   var form = this, btn = document.getElementById('submit-btn');
@@ -91,13 +97,6 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
 });
 </script>
 
-<div class="cta-band">
-  <div class="cta-band-inner">
-    <h2>Har dere et prosjekt eller et konkret behov?</h2>
-    <a href="../kontakt/" class="btn-outline">Ta kontakt</a>
-  </div>
-</div>
-
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-grid">
@@ -108,12 +107,15 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
       <div class="footer-col">
         <h4>Selskapet</h4>
         <a href="../consulting/">ETD Consulting</a>
+        <a href="../annonsering/">Annonsering</a>
+        <a href="../programvareutvikling/">Programvareutvikling</a>
         <a href="../tjenester/">Tjenester</a>
         <a href="../ai-workshop/">AI-workshop</a>
         <a href="../slik-vi-jobber/">Slik vi jobber</a>
         <a href="../innsikt/">Innsikt</a>
         <a href="../om-oss/">Om oss</a>
         <a href="../studentkonsulent/">Studentkonsulent</a>
+        <a href="../en/contact/" hreflang="en" lang="en">English</a>
       </div>
       <div class="footer-col">
         <h4>Kontakt</h4>
@@ -123,7 +125,7 @@ document.getElementById('contact-form').addEventListener('submit', function (e) 
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 ETD AS &middot; Stavanger</span>
+      <span>&copy; 2026 ETD AS &middot; Org.nr. 938 722 323 &middot; Stavanger</span>
     </div>
   </div>
 </footer>
