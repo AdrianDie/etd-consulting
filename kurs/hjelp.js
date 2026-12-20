@@ -31,11 +31,15 @@
     '.prikker i{display:inline-block;width:7px;height:7px;margin-right:4px;background:#8a94a0;border-radius:50%;animation:p 1s infinite}.prikker i:nth-child(2){animation-delay:.15s}.prikker i:nth-child(3){animation-delay:.3s}@keyframes p{50%{opacity:.25}}' +
     'form{border-top:1px solid #ddd;padding:12px}textarea{width:100%;height:64px;resize:none;border:1px solid #bbb;padding:10px;font-size:16px;line-height:1.4;color:#222;background:#fff;border-radius:0}.rad{display:flex;gap:8px;margin-top:8px}.rad button{padding:10px 14px;border:1px solid #bbb;background:#fff;color:#222}.rad .send{margin-left:auto;background:#00a9f4;border-color:#00a9f4;color:#000;font-weight:500}.rad .send:disabled{opacity:.5;cursor:default}' +
     '.bilde{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}.bilde img{height:44px}.bilde button{border:0;background:none;color:#2251ff;font-size:13px}.info{font-size:12px;color:#555;margin:8px 0 0}' +
+    '.intro{flex:1;overflow-y:auto;padding:24px 20px}.intro h2{font-size:22px;font-weight:500;line-height:1.25;margin:0 0 12px;color:#000}.intro p{margin:0 0 12px}.intro ul{margin:0 0 20px;padding-left:20px}.intro li{margin-bottom:6px}.intro .ok{display:block;width:100%;background:#00a9f4;color:#000;border:0;padding:14px;font-size:16px;font-weight:500}.intro .ok:hover{background:#2251ff;color:#fff}.intro a{display:block;text-align:center;margin-top:14px;color:#2251ff;font-size:14px}.intro:not([hidden])~*{display:none}' +
     '@media(max-width:520px){.panel{right:0;bottom:0;width:100%;height:100dvh;border:0}.apne{right:14px;bottom:14px}}@media(prefers-reduced-motion:reduce){.fyll{transition:none}.prikker i{animation:none}}@media print{.apne,.panel{display:none}}' +
     '</style>' +
     '<button class="apne" type="button">Spør om hjelp</button>' +
     '<section class="panel" role="dialog" aria-label="Hjelp med kurset" hidden>' +
       '<div class="topp"><div><b>Hjelp med kurset</b><span class="hvor"></span></div><button type="button" class="ny">Ny samtale</button><button type="button" class="lukk" aria-label="Lukk">×</button></div>' +
+      '<div class="intro" hidden><h2>Prøv chatboten først</h2><p>Står du fast? Vi anbefaler å spørre chatboten. Du får som regel raskere og mer treffsikker hjelp her enn på e-post.</p>' +
+        '<ul><li>Den ser hvilken modul du er på.</li><li>Du kan sende skjermbilder av det du ser.</li><li>Den svarer på sekunder, hele døgnet.</li></ul>' +
+        '<button type="button" class="ok">OK, start chatboten</button><a href="mailto:adrian@etdconsulting.no">Jeg vil heller sende e-post</a></div>' +
       '<div class="start" hidden><p class="tid"><span class="status" role="status">Hjelperen starter opp</span><span class="ned"></span></p>' +
         '<div class="spor" role="progressbar" aria-label="Oppstart" aria-valuemin="0" aria-valuemax="100"><div class="fyll"></div></div>' +
         '<small class="hvorfor">Hjelperen er avslått når ingen bruker den, for å holde kostnadene nede. Derfor trenger den noen sekunder på å starte. Du kan skrive spørsmålet ditt med en gang.</small></div>' +
@@ -162,7 +166,15 @@
   $('.bilde button').onclick = function () { settBilde(''); };
   felt.addEventListener('paste', function (e) { var f = [].find.call(e.clipboardData.files, function (x) { return x.type.indexOf('image/') === 0; }); if (f) { e.preventDefault(); lesBilde(f); } });
 
-  function apne() { panel.hidden = false; $('.apne').hidden = true; tegn(); if (opptatt) visPrikker(); felt.focus(); if (tilstand !== 'klar' || Date.now() - sistBrukt > 600000) start(); }
+  // Anbefalingen vises én gang per besøk. Chatboten startes først når kunden trykker OK.
+  function harSettIntro() { try { return sessionStorage.getItem('kurs_hjelp_intro') === '1'; } catch (e) { return false; } }
+  function apne() {
+    panel.hidden = false; $('.apne').hidden = true;
+    if (harSettIntro() || meldinger.length) { visChat(); return; }
+    $('.ny').hidden = true; $('.intro').hidden = false; $('.ok').focus();
+  }
+  $('.ok').onclick = function () { try { sessionStorage.setItem('kurs_hjelp_intro', '1'); } catch (e) {} visChat(); };
+  function visChat() { $('.intro').hidden = true; $('.ny').hidden = false; tegn(); if (opptatt) visPrikker(); felt.focus(); if (tilstand !== 'klar' || Date.now() - sistBrukt > 600000) start(); }
   function lukk() { panel.hidden = true; $('.apne').hidden = false; $('.apne').focus(); }
   $('.apne').onclick = apne; $('.lukk').onclick = lukk;
   // «Trenger du hjelp?» øverst på siden åpner chatten i stedet for e-post
