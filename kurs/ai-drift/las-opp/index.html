@@ -255,12 +255,14 @@
       btn = btn || document.getElementById('interesseBtn');
       if (btn.disabled) return;
       btn.disabled = true; btn.textContent = 'Sender…';
-      fetch('https://formsubmit.co/ajax/adrian@dmarketing.no', {
+      var okt = null;
+      try { okt = JSON.parse(localStorage.getItem('kurs_auth_v3') || 'null'); } catch (e) {}
+      fetch('https://kurs-api.etdconsulting.no/meld-interesse', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ _subject: 'AI-drift, ny interessent', email: epost || 'ukjent', melding: 'Kursdeltaker vil låse opp AI-drift-seksjonen.' })
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: okt && okt.email, hash: okt && okt.hash, tema: 'ai-drift' })
       }).then(function (r) { return r.json(); }).then(function (d) {
-        if (String(d.success) === 'false') throw new Error();
+        if (!d.ok) throw new Error();
         btn.textContent = 'Sendt! Vi tar kontakt';
       }).catch(function () {
         btn.disabled = false; btn.textContent = 'Noe gikk galt, send e-post til adrian@etdconsulting.no';
