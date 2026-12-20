@@ -5,6 +5,10 @@
 
   var TOKEN_KEY = 'kurs_auth_v3';
 
+  // Språk: ?lang=en eller ?lang=no lagres, så kurset husker valget
+  var lang = /[?&]lang=(en|no)\b/.exec(location.search);
+  if (lang) { try { localStorage.setItem('kurs_sprak', lang[1]); } catch (e) {} }
+
   // Skjul siden umiddelbart
   document.documentElement.style.visibility = 'hidden';
 

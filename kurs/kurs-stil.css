@@ -20,6 +20,7 @@ strong, b { font-weight: 600 !important; }
 .kurs-topp > div { max-width: 1160px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .kurs-topp a { color: #000; text-decoration: none; font-size: 15px; font-weight: 400; }
 .kurs-topp a:hover { color: var(--indigo); }
+.kurs-hoyre { display: flex; align-items: center; gap: 24px; white-space: nowrap; }
 .kurs-merke { font-family: var(--serif); font-size: 20px; }
 .kurs-topp img { height: 38px; width: auto; display: block; }
 
