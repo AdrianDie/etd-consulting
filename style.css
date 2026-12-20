@@ -1151,8 +1151,6 @@ section.block, .page-hero { padding-left: max(24px, calc((100% - 1112px) / 2)); 
   .local-sport-logo img { max-width: 300px; margin-left: 0; }
 }
 
-/* Forside: to tjenester side om side */
-@media (min-width: 1101px) { .media-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .section-action { margin: 48px 0 0; }
 .split-lead.wide { max-width: 680px; }
 .navy .navy-link { color: #fff; border-bottom: 1px solid var(--cyan); }
