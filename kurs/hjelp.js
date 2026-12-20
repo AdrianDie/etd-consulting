@@ -1,0 +1,170 @@
+/* hjelp.js — hjelperen (chatboten) i kurset. Kursserveren legger den til på sidene.
+   Tjenesten er avslått når ingen bruker den, og startes først når kunden åpner chatten. */
+(function () {
+  var s = window.kursSession;
+  if (!s || document.getElementById('kurs-hjelp')) return;
+  var API = 'https://kurs-api.etdconsulting.no';
+  var STARTTID = 8; // sekunder en kaldstart vanligvis tar
+  var LAGER = 'kurs_hjelp_v1';
+  var side = (location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).slice(1).pop()) || '';
+
+  var meldinger = [];
+  try {
+    var l = JSON.parse(sessionStorage.getItem(LAGER) || 'null');
+    if (l && l.email === s.email) meldinger = l.meldinger; else sessionStorage.removeItem(LAGER);
+  } catch (e) {}
+  function lagre() { try { sessionStorage.setItem(LAGER, JSON.stringify({ email: s.email, meldinger: meldinger.slice(-30) })); } catch (e) {} }
+
+  var vert = document.createElement('div');
+  vert.id = 'kurs-hjelp';
+  document.body.appendChild(vert);
+  var rot = vert.attachShadow({ mode: 'open' });
+  rot.innerHTML = '<style>' +
+    ':host{all:initial}*{box-sizing:border-box;font-family:"Public Sans","Helvetica Neue",Arial,sans-serif}[hidden]{display:none!important}' +
+    'button{cursor:pointer;font-size:15px}button:focus-visible,textarea:focus-visible{outline:2px solid #2251ff;outline-offset:2px}' +
+    '.apne{position:fixed;right:20px;bottom:20px;z-index:9998;background:#051c2c;color:#fff;border:0;padding:14px 20px;font-weight:500;box-shadow:0 6px 24px rgba(5,28,44,.28)}.apne:hover{background:#2251ff}' +
+    '.panel{position:fixed;right:20px;bottom:20px;z-index:9999;width:400px;height:min(640px,calc(100dvh - 40px));background:#fff;border:1px solid #ccc;display:flex;flex-direction:column;box-shadow:0 12px 48px rgba(5,28,44,.3);color:#222;font-size:15px;line-height:1.5}' +
+    '.topp{background:#051c2c;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}.topp b{font-weight:500;font-size:16px;display:block}.topp span{font-size:13px;color:#c9d3dc}.topp div{flex:1}.topp button{background:none;border:0;color:#fff;font-size:13px;padding:6px}.topp .lukk{font-size:22px;line-height:1}' +
+    '.start{padding:16px;border-bottom:1px solid #ddd;background:#f5f5f3}.start p{margin:0 0 10px}.start .tid{display:flex;justify-content:space-between;font-weight:500}.start small{display:block;font-size:13px;color:#555;margin-top:10px}' +
+    '.spor{height:8px;background:#dcdfe3;overflow:hidden}.fyll{height:100%;width:0;background:#2251ff;transition:width .25s linear}' +
+    '.logg{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}.m{max-width:88%;padding:10px 13px;white-space:pre-wrap;overflow-wrap:anywhere}.kunde{align-self:flex-end;background:#2251ff;color:#fff}.hjelper{align-self:flex-start;background:#f0f1f3}.feil{align-self:flex-start;background:#fdecea;color:#8a1c12}.m a{color:#2251ff}' +
+    '.prikker i{display:inline-block;width:7px;height:7px;margin-right:4px;background:#8a94a0;border-radius:50%;animation:p 1s infinite}.prikker i:nth-child(2){animation-delay:.15s}.prikker i:nth-child(3){animation-delay:.3s}@keyframes p{50%{opacity:.25}}' +
+    'form{border-top:1px solid #ddd;padding:12px}textarea{width:100%;height:64px;resize:none;border:1px solid #bbb;padding:10px;font-size:16px;line-height:1.4;color:#222;background:#fff;border-radius:0}.rad{display:flex;gap:8px;margin-top:8px}.rad button{padding:10px 14px;border:1px solid #bbb;background:#fff;color:#222}.rad .send{margin-left:auto;background:#00a9f4;border-color:#00a9f4;color:#000;font-weight:500}.rad .send:disabled{opacity:.5;cursor:default}' +
+    '.bilde{display:flex;align-items:center;gap:8px;margin-bottom:8px;font-size:13px}.bilde img{height:44px}.bilde button{border:0;background:none;color:#2251ff;font-size:13px}.info{font-size:12px;color:#555;margin:8px 0 0}' +
+    '@media(max-width:520px){.panel{right:0;bottom:0;width:100%;height:100dvh;border:0}.apne{right:14px;bottom:14px}}@media(prefers-reduced-motion:reduce){.fyll{transition:none}.prikker i{animation:none}}@media print{.apne,.panel{display:none}}' +
+    '</style>' +
+    '<button class="apne" type="button">Spør om hjelp</button>' +
+    '<section class="panel" role="dialog" aria-label="Hjelp med kurset" hidden>' +
+      '<div class="topp"><div><b>Hjelp med kurset</b><span class="hvor"></span></div><button type="button" class="ny">Ny samtale</button><button type="button" class="lukk" aria-label="Lukk">×</button></div>' +
+      '<div class="start" hidden><p class="tid"><span class="status" role="status">Hjelperen starter opp</span><span class="ned"></span></p>' +
+        '<div class="spor" role="progressbar" aria-label="Oppstart" aria-valuemin="0" aria-valuemax="100"><div class="fyll"></div></div>' +
+        '<small class="hvorfor">Hjelperen er avslått når ingen bruker den, for å holde kostnadene nede. Derfor trenger den noen sekunder på å starte. Du kan skrive spørsmålet ditt med en gang.</small></div>' +
+      '<div class="logg" role="log" aria-live="polite"></div>' +
+      '<form><div class="bilde" hidden><img alt="Skjermbildet ditt"><span>Skjermbilde lagt ved</span><button type="button">Fjern</button></div>' +
+        '<textarea maxlength="2000" aria-label="Spørsmålet ditt" placeholder="Hva står du fast på?"></textarea>' +
+        '<div class="rad"><button type="button" class="velg">Legg ved skjermbilde</button><button class="send">Send</button></div>' +
+        '<input type="file" accept="image/*" hidden><p class="info">Svarene lages av AI og kan være feil. Spørsmål og bilder sendes til OpenAI for å lage svaret. Ikke del passord eller kortnummer.</p></form>' +
+    '</section>';
+  var $ = function (q) { return rot.querySelector(q); };
+  var panel = $('.panel'), logg = $('.logg'), felt = $('textarea'), send = $('.send'), fil = $('input[type=file]');
+  var tilstand = 'av', opptatt = false, venter = false, bilde = '', sistBrukt = 0, teller;
+
+  var tittel = document.querySelector('h1');
+  var sidenavn = side && tittel ? tittel.textContent.trim() : 'Oversikten';
+  $('.hvor').textContent = 'Du er på: ' + sidenavn;
+
+  function tryggHtml(t) {
+    return t.replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; })
+      .replace(/\[([^\]\n]+)\]\((\/kurs\/[a-z0-9\/-]*)\)/g, '<a href="$2">$1</a>')
+      .replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+  }
+  function boble(fra, tekst) {
+    var d = document.createElement('div');
+    d.className = 'm ' + fra;
+    if (fra === 'hjelper') d.innerHTML = tryggHtml(tekst); else d.textContent = tekst;
+    logg.appendChild(d); logg.scrollTop = logg.scrollHeight;
+    return d;
+  }
+  function tegn() {
+    logg.innerHTML = '';
+    boble('hjelper', 'Hei! Jeg kjenner hele kurset og ser at du er på «' + sidenavn + '». Hva står du fast på? Legg gjerne ved et skjermbilde.');
+    meldinger.forEach(function (m) { boble(m.fra, m.tekst); });
+  }
+  function kall(sti, data) {
+    data.email = s.email; data.hash = s.hash;
+    var stopp = new AbortController(), t = setTimeout(function () { stopp.abort(); }, 90000);
+    return fetch(API + sti, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data), signal: stopp.signal })
+      .then(function (r) {
+        if (r.status === 401) { window.kursLogout(); throw new Error('Du må logge inn på nytt.'); }
+        return r.json().then(function (d) { if (!d.ok) throw new Error(d.error); return d; });
+      })
+      .catch(function (e) { throw e instanceof TypeError || e.name === 'AbortError' || e.name === 'SyntaxError' ? new Error('Får ikke kontakt med hjelperen. Sjekk nettet og prøv igjen.') : e; })
+      .finally(function () { clearTimeout(t); });
+  }
+
+  function start() {
+    if (tilstand === 'starter') return;
+    tilstand = 'starter';
+    var t0 = Date.now();
+    $('.status').textContent = 'Hjelperen starter opp'; $('.hvorfor').hidden = false;
+    function oppdater() {
+      var gatt = (Date.now() - t0) / 1000, igjen = Math.ceil(STARTTID - gatt);
+      var pst = Math.round(gatt < STARTTID ? gatt / STARTTID * 90 : 90 + 9 * (1 - Math.exp((STARTTID - gatt) / STARTTID)));
+      if (gatt > 0.6) $('.start').hidden = false; // våken allerede: ikke vis noe
+      $('.fyll').style.width = pst + '%'; $('.spor').setAttribute('aria-valuenow', pst);
+      $('.ned').textContent = pst + ' % · ' + (igjen > 0 ? 'ca. ' + igjen + ' sek igjen' : 'straks klar');
+    }
+    clearInterval(teller); oppdater(); teller = setInterval(oppdater, 250);
+    kall('/hjelp-start', {}).then(function () {
+      clearInterval(teller); tilstand = 'klar'; sistBrukt = Date.now();
+      $('.fyll').style.width = '100%'; $('.ned').textContent = '100 %'; $('.status').textContent = 'Klar til å hjelpe';
+      setTimeout(function () { if (tilstand === 'klar') $('.start').hidden = true; }, 700);
+      if (venter) { venter = false; spor(); }
+    }).catch(function (e) {
+      clearInterval(teller); tilstand = 'av'; $('.start').hidden = true;
+      feil(e.message);
+    });
+  }
+  function feil(tekst) {
+    venter = false; opptatt = false; send.disabled = false;
+    var p = $('.prikker'); if (p) p.remove();
+    var d = boble('feil', tekst + ' ');
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Prøv igjen';
+    b.onclick = function () { d.remove(); var sist = meldinger[meldinger.length - 1]; if (sist && sist.fra === 'kunde') { opptatt = true; send.disabled = true; visPrikker(); venter = true; } start(); };
+    d.appendChild(b);
+  }
+  function visPrikker() {
+    var d = boble('hjelper', ''); d.classList.add('prikker'); d.setAttribute('aria-label', 'Skriver svar'); d.innerHTML = '<i></i><i></i><i></i>';
+  }
+  function avsnitt() {
+    var treff = '';
+    document.querySelectorAll('article h2, article h3').forEach(function (h) { var r = h.getBoundingClientRect(); if (r.height && r.top < innerHeight * 0.6) treff = h.textContent.trim(); });
+    return treff;
+  }
+  function spor() {
+    var lop = ''; try { lop = localStorage.getItem('kurs_lop') || ''; } catch (e) {}
+    var medBilde = bilde;
+    kall('/hjelp', { side: side, lop: lop, avsnitt: avsnitt(), meldinger: meldinger.slice(-12), bilde: medBilde }).then(function (d) {
+      var p = $('.prikker'); if (p) p.remove();
+      meldinger.push({ fra: 'hjelper', tekst: d.svar }); lagre();
+      var b = boble('hjelper', d.svar); logg.scrollTop = b.offsetTop - logg.offsetTop - 12;
+      settBilde(''); opptatt = false; send.disabled = false; sistBrukt = Date.now();
+    }).catch(function (e) { feil(e.message); });
+  }
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = felt.value.trim();
+    if (opptatt || (!t && !bilde)) return;
+    opptatt = true; send.disabled = true;
+    meldinger.push({ fra: 'kunde', tekst: t || 'Hva skal jeg gjøre her? Se skjermbildet.' }); lagre();
+    boble('kunde', meldinger[meldinger.length - 1].tekst + (bilde ? '\n(skjermbilde lagt ved)' : ''));
+    felt.value = ''; $('.bilde').hidden = true; visPrikker();
+    // Etter 10 minutter uten bruk kan hjelperen ha slått seg av: start den på nytt.
+    if (tilstand === 'klar' && Date.now() - sistBrukt < 600000) spor(); else { venter = true; start(); }
+  });
+  felt.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); $('form').requestSubmit(); } });
+
+  function settBilde(url) { bilde = url; $('.bilde').hidden = !url; if (url) $('.bilde img').src = url; fil.value = ''; }
+  function lesBilde(f) {
+    if (!f || f.type.indexOf('image/') !== 0 || opptatt) return;
+    var img = new Image(), u = URL.createObjectURL(f);
+    img.onload = function () {
+      var k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(u); settBilde(c.toDataURL('image/jpeg', 0.85)); felt.focus();
+    };
+    img.onerror = function () { URL.revokeObjectURL(u); boble('feil', 'Klarte ikke å lese bildet. Prøv med et PNG- eller JPG-bilde.'); };
+    img.src = u;
+  }
+  $('.velg').onclick = function () { fil.click(); };
+  fil.onchange = function () { lesBilde(fil.files[0]); };
+  $('.bilde button').onclick = function () { settBilde(''); };
+  felt.addEventListener('paste', function (e) { var f = [].find.call(e.clipboardData.files, function (x) { return x.type.indexOf('image/') === 0; }); if (f) { e.preventDefault(); lesBilde(f); } });
+
+  function apne() { panel.hidden = false; $('.apne').hidden = true; tegn(); if (opptatt) visPrikker(); felt.focus(); if (tilstand !== 'klar' || Date.now() - sistBrukt > 600000) start(); }
+  function lukk() { panel.hidden = true; $('.apne').hidden = false; $('.apne').focus(); }
+  $('.apne').onclick = apne; $('.lukk').onclick = lukk;
+  $('.ny').onclick = function () { if (opptatt) return; meldinger = []; lagre(); settBilde(''); tegn(); felt.focus(); };
+  panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') lukk(); });
+})();
