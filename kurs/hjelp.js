@@ -165,6 +165,11 @@
   function apne() { panel.hidden = false; $('.apne').hidden = true; tegn(); if (opptatt) visPrikker(); felt.focus(); if (tilstand !== 'klar' || Date.now() - sistBrukt > 600000) start(); }
   function lukk() { panel.hidden = true; $('.apne').hidden = false; $('.apne').focus(); }
   $('.apne').onclick = apne; $('.lukk').onclick = lukk;
+  // «Trenger du hjelp?» øverst på siden åpner chatten i stedet for e-post
+  document.addEventListener('click', function (e) {
+    var l = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (l && l.textContent.trim() === 'Trenger du hjelp?') { e.preventDefault(); if (panel.hidden) apne(); }
+  });
   $('.ny').onclick = function () { if (opptatt) return; meldinger = []; lagre(); settBilde(''); tegn(); felt.focus(); };
   panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') lukk(); });
 })();
