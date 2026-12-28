@@ -76,6 +76,12 @@ h1,h2.statement{text-wrap:balance}
 .demo-rad s{color:#666;font-weight:300;margin-right:8px}
 .spill{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch;width:100%;margin-top:72px;padding:0;border:0;background:var(--navy);color:#fff;text-align:left;font:inherit;cursor:pointer}
 .spill:focus-visible{outline:3px solid var(--indigo);outline-offset:4px}
+.spill-bilde{position:relative;display:block;overflow:hidden}
+.spill-bilde::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,28,44,.38),rgba(5,28,44,.38) 60%,rgba(5,28,44,.96) 94%)}
+.spill-sirkel{position:absolute;z-index:1;left:50%;top:50%;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:var(--cyan);color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 34px rgba(5,28,44,.45);transition:transform .2s}
+.spill-sirkel svg{width:38px;height:44px;margin-left:9px}.spill:hover .spill-sirkel{transform:scale(1.07)}
+.spill-linje{position:absolute;z-index:1;left:24px;right:24px;bottom:20px;display:flex;align-items:center;gap:14px;font-size:15px;font-weight:500;color:#fff}
+.spill-linje i{flex:1;height:4px;background:rgba(255,255,255,.4)}.spill-linje i::before{content:"";display:block;width:12px;height:12px;border-radius:50%;background:#fff;margin-top:-4px}
 .spill-bilde img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
 .spill-tekst{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:40px 44px}
 .spill-tittel{font-family:"Source Serif 4",Georgia,serif;font-weight:300;font-size:34px;line-height:1.2;text-wrap:balance}
@@ -137,7 +143,7 @@ section.block{padding-top:64px;padding-bottom:64px}
 .step-row.tre{grid-template-columns:1fr}.block .knapp{display:none}
 .hvem{grid-template-columns:96px minmax(0,1fr);gap:20px}.hvem img{grid-row:auto;width:96px;height:116px}.hvem div{align-self:center}.hvem h2.statement{font-size:26px}.hvem .om{grid-column:1/-1}
 .omtale-tittel{margin-top:52px;font-size:28px}.omtaler{grid-template-columns:1fr;gap:16px}.omtaler figure{padding:26px 24px}.omtaler blockquote{font-size:19px}
-.demo{grid-template-columns:1fr;gap:28px;margin-top:36px}.spill{grid-template-columns:1fr;margin-top:44px}.spill-tekst{padding:28px 24px 32px}.spill-tittel{font-size:27px}.spill-knapp{margin-top:24px;align-self:stretch;text-align:center}.demo-innhold{padding:24px 20px 20px}.demo-chat p{max-width:90%}
+.demo{grid-template-columns:1fr;gap:28px;margin-top:36px}.spill{grid-template-columns:1fr;margin-top:44px}.spill-tekst{padding:28px 24px 32px}.spill-sirkel{width:68px;height:68px;margin:-40px 0 0 -32px}.spill-sirkel svg{width:24px;height:28px;margin-left:5px}.spill-linje{left:16px;right:16px;bottom:12px;font-size:14px}.spill-tittel{font-size:27px}.spill-knapp{margin-top:24px;align-self:stretch;text-align:center}.demo-innhold{padding:24px 20px 20px}.demo-chat p{max-width:90%}
 .hovedpris h2{font-size:48px}.velg{font-size:25px}
 .med .check-list,.med .to{grid-template-columns:1fr}.med .to{gap:32px}
 .utkast .contact-form{padding:28px 20px}
@@ -197,6 +203,7 @@ section.block{padding-top:64px;padding-bottom:64px}
   <ul class="galleri" tabindex="0" aria-label="Nettsider vi har laget">
     <li><img src="../images/prosjekt-lataqueria.webp" alt="Nettsiden til La Taqueria på PC og mobil" width="1080" height="700" loading="lazy"><strong>La Taqueria</strong><span>Restaurant i Bergen</span></li>
     <li><img src="../images/prosjekt-molinett.webp" alt="Nettsiden til Molinett The Barber’s på PC og mobil" width="1080" height="700" loading="lazy"><strong>Molinett The Barber’s</strong><span>Frisør i Bodø</span></li>
+    <li><img src="../images/prosjekt-megleren.webp" alt="Nettsiden til Megleren på PC og mobil" width="1080" height="700" loading="lazy"><strong>Megleren</strong><span>Bar i Sandnes. Dette er et utkast</span></li>
     <li><img src="../images/prosjekt-energimesteren.webp" alt="Nettsiden til Energimesteren på PC og mobil" width="1080" height="700" loading="lazy"><strong>Energimesteren</strong><span>Energistyring for bygg i Sandnes</span></li>
     <li><img src="../images/prosjekt-heimdalbygg.webp" alt="Nettsiden til Heimdal Bygg på PC og mobil" width="1080" height="700" loading="lazy"><strong>Heimdal Bygg</strong><span>Tømrer og murer i Trondheim</span></li>
     <li><img src="../images/prosjekt-salt.webp" alt="Nettsiden til Restaurant Salt på PC og mobil" width="1080" height="700" loading="lazy"><strong>Restaurant Salt</strong><span>Restaurant i Høysand</span></li>
@@ -209,10 +216,9 @@ section.block{padding-top:64px;padding-bottom:64px}
     <li><img src="../images/prosjekt-sithi.webp" alt="Nettsiden til Bergen Hindu Sabha på PC og mobil" width="1080" height="700" loading="lazy"><strong>Bergen Hindu Sabha</strong><span>Hindutempel i Bergen</span></li>
     <li><img src="../images/prosjekt-kakure.webp" alt="Nettsiden til Kakure Omakase på PC og mobil" width="1080" height="700" loading="lazy"><strong>Kakure Omakase</strong><span>Omakase i Bergen</span></li>
     <li><img src="../images/prosjekt-pastavino.webp" alt="Nettsiden til Pasta Vino på PC og mobil" width="1080" height="700" loading="lazy"><strong>Pasta Vino</strong><span>Italiensk restaurant i Bergen</span></li>
-    <li><img src="../images/prosjekt-emils.webp" alt="Nettsiden til Emil’s Kebab &amp; Pizzeria på PC og mobil" width="1080" height="700" loading="lazy"><strong>Emil’s Kebab &amp; Pizzeria</strong><span>Gatekjøkken i Bergen</span></li>
     <li><img src="../images/prosjekt-sushisentrum.webp" alt="Nettsiden til Sushi Roll Sentrum på PC og mobil" width="1080" height="700" loading="lazy"><strong>Sushi Roll Sentrum</strong><span>Sushi og takeaway i Bergen</span></li>
     <li><img src="../images/prosjekt-skjeberg.webp" alt="Nettsiden til Skjeberg Camping på PC og mobil" width="1080" height="700" loading="lazy"><strong>Skjeberg Camping</strong><span>Familiecamping i Østfold. Dette er et utkast</span></li>
-    <li><img src="../images/prosjekt-megleren.webp" alt="Nettsiden til Megleren på PC og mobil" width="1080" height="700" loading="lazy"><strong>Megleren</strong><span>Bar i Sandnes. Dette er et utkast</span></li>
+    <li><img src="../images/prosjekt-emils.webp" alt="Nettsiden til Emil’s Kebab &amp; Pizzeria på PC og mobil" width="1080" height="700" loading="lazy"><strong>Emil’s Kebab &amp; Pizzeria</strong><span>Gatekjøkken i Bergen</span></li>
   </ul>
 </section>
 
@@ -268,13 +274,13 @@ section.block{padding-top:64px;padding-bottom:64px}
     </div>
   </div>
   <button class="spill" type="button">
-    <span class="spill-bilde"><img src="../images/nettside-video-8-boks.webp" alt="" width="1280" height="720" loading="lazy"></span>
-    <span class="spill-tekst"><span class="spill-tittel">Se en nettside bli endret.</span><span class="spill-info">Film på 45 sekunder, med musikk.</span><span class="spill-knapp"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M0 0l13 7.5L0 15z" fill="currentColor"/></svg>Spill av filmen</span></span>
+    <span class="spill-bilde"><img src="../images/nettside-video-8-boks.webp" alt="" width="1280" height="720" loading="lazy"><span class="spill-sirkel" aria-hidden="true"><svg viewBox="0 0 13 15"><path d="M0 0l13 7.5L0 15z" fill="currentColor"/></svg></span><span class="spill-linje" aria-hidden="true">0:00<i></i>0:45</span></span>
+    <span class="spill-tekst"><span class="spill-tittel">Se en nettside bli endret.</span><span class="spill-info">Video på 45 sekunder, med musikk.</span><span class="spill-knapp"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M0 0l13 7.5L0 15z" fill="currentColor"/></svg>Spill av videoen</span></span>
   </button>
   <dialog class="filmvindu" aria-label="Film: slik endrer dere nettsiden">
     <button type="button">Lukk</button>
     <video controls playsinline preload="none" poster="../images/nettside-video-8-start.jpg" width="1920" height="1080"><source src="../images/nettside-video-8.mp4" type="video/mp4"></video>
-    <p>Bedriften i filmen er oppdiktet. Prisen i filmen er eks. mva.</p>
+    <p>Bedriften i videoen er oppdiktet. Prisen i videoen er eks. mva.</p>
   </dialog>
 </section>
 
