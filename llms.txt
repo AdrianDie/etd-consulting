@@ -76,6 +76,7 @@ Adrian Dietrichs er dataingeniør. Han har jobbet som dataingeniør blant annet 
 - [Nyheter](https://etdconsulting.no/nyheter/)
 - [Innsikt](https://etdconsulting.no/innsikt/)
 - [Artikkel: Fem oppgaver de fleste bedrifter kan gjøre raskere med AI i dag](https://etdconsulting.no/ai-i-bedriften/)
+- [Artikkel: Hvordan bruke AI i byggebransjen?](https://etdconsulting.no/ai-i-byggebransjen/)
 - [AI-verktøykasse for ingeniører](https://etdconsulting.no/ai-tips-for-ingeniorer/)
 - [Artikkel: Hva koster en ny nettside til bedriften?](https://etdconsulting.no/pris-nettside-bedrift/)
 - [Artikkel: Hvordan får vi laget en nettside til bedriften?](https://etdconsulting.no/fa-laget-nettside/)
