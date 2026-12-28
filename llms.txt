@@ -30,6 +30,13 @@ Typiske leveranser:
 
 Samarbeidsformer: prosjektbasert (avgrenset prosjekt fra start til levering), rammeavtale (vedlikehold, videreutvikling, faglig sparring) eller teammedlem (en ETD-konsulent jobber i kundens team).
 
+## Nettside for små bedrifter
+
+- 3 900 kr én gang for en vanlig bedriftsside, med oppsett og opplæring. Gratis utkast først.
+- Kunden kan endre nettsiden selv ved å skrive på norsk hva som skal endres, og får et kurs med over 50 korte leksjoner. Da er det ingen månedspris til ETD.
+- Drift, hvis kunden vil: 350 kr per måned eks. mva, med tre timer utviklingstid i året. Med SEO: 450 kr per måned eks. mva.
+- Mer: https://etdconsulting.no/nettside-du-styrer-selv/
+
 ## AI-workshop
 
 60 minutter hos bedriften eller på Teams. For bedrifter i Stavanger-regionen. Ingen forkunnskaper trengs. Ta kontakt for pris og bestilling.
@@ -78,6 +85,14 @@ Adrian Dietrichs er dataingeniør. Han har jobbet som dataingeniør blant annet 
 - [Artikkel: Hva bør en nettside for frisør eller hudpleie inneholde?](https://etdconsulting.no/nettside-frisor/)
 - [Artikkel: Hvordan lager et idrettslag eller en forening en god nettside?](https://etdconsulting.no/nettside-idrettslag/)
 - [Nettside til bedrift i Stavanger](https://etdconsulting.no/nettside-stavanger/)
+- [Artikkel: Bør bedriften ha nettside på abonnement eller eie den?](https://etdconsulting.no/nettside-abonnement/)
+- [Artikkel: Hvordan kommer bedriften øverst på Google?](https://etdconsulting.no/komme-overst-pa-google/)
+- [Artikkel: Hvordan får vi en nettside med booking?](https://etdconsulting.no/nettside-med-booking/)
+- [Artikkel: Når trenger bedriften et redesign av nettsiden?](https://etdconsulting.no/redesign-nettside/)
+- [Artikkel: Wix, Squarespace eller WordPress: hva bør bedriften velge?](https://etdconsulting.no/wix-eller-wordpress/)
+- [Artikkel: Hvilke krav gjelder for bedriftens nettside?](https://etdconsulting.no/krav-til-nettside/)
+- [Artikkel: Trenger et enkeltpersonforetak nettside?](https://etdconsulting.no/nettside-enkeltpersonforetak/)
+- [Artikkel: Hva bør en nettside for klinikk eller behandler inneholde?](https://etdconsulting.no/nettside-klinikk/)
 - [Nettside dere eier og endrer selv](https://etdconsulting.no/nettside-du-styrer-selv/): for små bedrifter, endres ved å skrive til en AI på norsk, 3 900 kr én gang, ingen månedspris til ETD, gratis utkast, oppsett og opplæring følger med
 - [Artikkel: Hva koster det å ha en nettside?](https://etdconsulting.no/hva-koster-det-a-ha-nettside/)
 - [Artikkel: Hvem eier nettsiden, bedriften eller webbyrået?](https://etdconsulting.no/hvem-eier-nettsiden/)
