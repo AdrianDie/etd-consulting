@@ -53,10 +53,11 @@ h1,h2.statement{text-wrap:balance}
 .hvem{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px 48px}.hvem div{align-self:end}.hvem .om{margin:0}
 .hvem img{grid-row:span 2;width:200px;height:240px;object-fit:cover;display:block}
 .hvem p{max-width:620px}
-.stjerner{margin:64px 0 0;font-size:16px}.stjerner span{color:var(--indigo);letter-spacing:2px;margin-right:10px}
+.omtale-tittel{margin:72px 0 0;font-family:"Source Serif 4",Georgia,serif;font-weight:300;font-size:32px;line-height:1.2;color:var(--black)}
 .fra-dm{margin:6px 0 0;font-size:15px;color:#666}
-.omtaler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:20px}
-.omtaler figure{display:flex;flex-direction:column;margin:0;border-top:1px solid var(--line);padding-top:24px}
+.omtaler{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.omtaler figure{display:flex;flex-direction:column;margin:0;background:#f3f5f7;padding:32px}
+.omtaler .stjerner{margin:0 0 18px;color:#f5a300;font-size:26px;line-height:1;letter-spacing:3px}
 .omtaler blockquote{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:300;font-size:20px;line-height:1.45;color:var(--black)}
 .omtaler figcaption{margin-top:auto;padding-top:20px;font-size:14px;color:#666}.omtaler strong{display:block;font-weight:500;color:var(--black)}
 .demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;margin:56px 0 0}
@@ -125,7 +126,7 @@ h1,h2.statement{text-wrap:balance}
 .utkast textarea{min-height:88px}
 .utkast .form-result{background:#fff;color:var(--ink);border:0}.utkast .form-result h3{color:var(--black)}.navy .utkast .form-result a{color:var(--indigo)}
 .fast{display:none}
-@media (max-width:1000px){.topp{grid-template-columns:minmax(0,1fr) 230px}.topp img{width:230px}.topp h1{font-size:38px}.omtaler{gap:28px}.omtaler blockquote{font-size:18px}.demo{gap:40px}.spill{grid-template-columns:1fr}.spill-tekst{padding:32px}.sporsmal{grid-template-columns:1fr;gap:32px}.bransjer{display:none}.bransjer.under{display:block;margin:0}.under a{display:inline-block;margin-right:20px}}
+@media (max-width:1000px){.topp{grid-template-columns:minmax(0,1fr) 230px}.topp img{width:230px}.topp h1{font-size:38px}.omtaler{gap:16px}.omtaler figure{padding:24px 20px}.omtaler blockquote{font-size:18px}.demo{gap:40px}.spill{grid-template-columns:1fr}.spill-tekst{padding:32px}.sporsmal{grid-template-columns:1fr;gap:32px}.bransjer{display:none}.bransjer.under{display:block;margin:0}.under a{display:inline-block;margin-right:20px}}
 @media (max-width:900px){.fakta{grid-template-columns:1fr 1fr;gap:24px 20px}.pakker{grid-template-columns:1fr;gap:20px}.pakke{display:block}.utkast{grid-template-columns:1fr;gap:40px}}
 @media (max-width:760px){
 section.block{padding-top:64px;padding-bottom:64px}
@@ -135,7 +136,7 @@ section.block{padding-top:64px;padding-bottom:64px}
 .galleri{gap:20px;margin-top:32px}.galleri li{flex-basis:100%}.galleri strong{font-size:18px;margin-top:16px}
 .step-row.tre{grid-template-columns:1fr}.block .knapp{display:none}
 .hvem{grid-template-columns:96px minmax(0,1fr);gap:20px}.hvem img{grid-row:auto;width:96px;height:116px}.hvem div{align-self:center}.hvem h2.statement{font-size:26px}.hvem .om{grid-column:1/-1}
-.stjerner{margin-top:44px}.omtaler{grid-template-columns:1fr;gap:28px}.omtaler blockquote{font-size:19px}
+.omtale-tittel{margin-top:52px;font-size:28px}.omtaler{grid-template-columns:1fr;gap:16px}.omtaler figure{padding:26px 24px}.omtaler blockquote{font-size:19px}
 .demo{grid-template-columns:1fr;gap:28px;margin-top:36px}.spill{grid-template-columns:1fr;margin-top:44px}.spill-tekst{padding:28px 24px 32px}.spill-tittel{font-size:27px}.spill-knapp{margin-top:24px;align-self:stretch;text-align:center}.demo-innhold{padding:24px 20px 20px}.demo-chat p{max-width:90%}
 .hovedpris h2{font-size:48px}.velg{font-size:25px}
 .med .check-list,.med .to{grid-template-columns:1fr}.med .to{gap:32px}
@@ -235,12 +236,12 @@ section.block{padding-top:64px;padding-bottom:64px}
     </div>
     <p class="om">Adrian Dietrichs driver ETD i Stavanger og er kontaktpersonen deres hele veien. Ring eller send SMS til <a href="tel:+4793439278" class="tlf">934 39 278</a>.</p>
   </div>
-  <p class="stjerner"><span aria-hidden="true">★★★★★</span><a href="https://share.google/fHS39JqgLBA2hwzly" target="_blank" rel="noopener">5,0 av 5 på Google</a></p>
-  <p class="fra-dm">Tre av sju omtaler. De gjelder nettsider Adrian har laget gjennom Dietrichs Marketing, som han også driver.</p>
+  <h3 class="omtale-tittel">Dette sier kundene på Google</h3>
+  <p class="fra-dm"><a href="https://share.google/fHS39JqgLBA2hwzly" target="_blank" rel="noopener">5,0 av 5 i snitt</a>. Her er tre av sju omtaler. De gjelder nettsider Adrian har laget gjennom Dietrichs Marketing, som han også driver.</p>
   <div class="omtaler">
-    <figure><blockquote>Det jeg satte mest pris på, er at han vil at jeg skal kunne styre min egen nettside fremover, i stedet for å være avhengig av noen andre.</blockquote><figcaption><strong>Felix Molinett</strong>Utdrag, oversatt fra engelsk</figcaption></figure>
-    <figure><blockquote>Fikk laget en ny hjemmeside, raskt og profesjonelt. God kommunikasjon underveis i prosessen. Anbefales.</blockquote><figcaption><strong>Inge Njøten</strong>Hele omtalen</figcaption></figure>
-    <figure><blockquote>Dietrichs Marketing har bistått meg i å lage nettside til mitt AS, og jeg har kun gode opplevelser med dette samarbeidet.</blockquote><figcaption><strong>Kjersti H</strong>Utdrag</figcaption></figure>
+    <figure><div class="stjerner" role="img" aria-label="5 av 5 stjerner">★★★★★</div><blockquote>«Det jeg satte mest pris på, er at han vil at jeg skal kunne styre min egen nettside fremover, i stedet for å være avhengig av noen andre.»</blockquote><figcaption><strong>Felix Molinett</strong>Google-omtale, utdrag oversatt fra engelsk</figcaption></figure>
+    <figure><div class="stjerner" role="img" aria-label="5 av 5 stjerner">★★★★★</div><blockquote>«Fikk laget en ny hjemmeside, raskt og profesjonelt. God kommunikasjon underveis i prosessen. Anbefales.»</blockquote><figcaption><strong>Inge Njøten</strong>Google-omtale</figcaption></figure>
+    <figure><div class="stjerner" role="img" aria-label="5 av 5 stjerner">★★★★★</div><blockquote>«Dietrichs Marketing har bistått meg i å lage nettside til mitt AS, og jeg har kun gode opplevelser med dette samarbeidet.»</blockquote><figcaption><strong>Kjersti H</strong>Google-omtale, utdrag</figcaption></figure>
   </div>
 </section>
 
