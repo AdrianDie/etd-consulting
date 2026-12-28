@@ -59,7 +59,7 @@ h1,h2.statement{text-wrap:balance}
 .omtaler figure{display:flex;flex-direction:column;margin:0;border-top:1px solid var(--line);padding-top:24px}
 .omtaler blockquote{margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:300;font-size:20px;line-height:1.45;color:var(--black)}
 .omtaler figcaption{margin-top:auto;padding-top:20px;font-size:14px;color:#666}.omtaler strong{display:block;font-weight:500;color:var(--black)}
-.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:start;margin:56px 0 0}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center;margin:56px 0 0}
 .demo p{margin:0}
 .demo-chat{display:flex;flex-direction:column;gap:14px;font-size:16px;line-height:1.45}
 .demo-chat p{max-width:84%;padding:14px 18px;background:#fff;color:var(--ink);align-self:flex-start;border-radius:18px 18px 18px 4px}
@@ -73,8 +73,13 @@ h1,h2.statement{text-wrap:balance}
 .demo-rad{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #e6e6e3;font-size:16px}
 .demo-rad.ny{background:#e0f5ff;margin:0 -16px;padding:14px 16px;font-weight:500;color:var(--black)}
 .demo-rad s{color:#666;font-weight:300;margin-right:8px}
-.spill{display:inline-flex;align-items:center;gap:14px;margin-top:48px;padding:0;border:0;background:none;color:var(--indigo);font:500 17px "Public Sans",sans-serif;cursor:pointer}
-.spill svg{flex:none}.spill:hover{color:var(--navy)}
+.spill{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:stretch;width:100%;margin-top:72px;padding:0;border:0;background:var(--navy);color:#fff;text-align:left;font:inherit;cursor:pointer}
+.spill:focus-visible{outline:3px solid var(--indigo);outline-offset:4px}
+.spill-bilde img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
+.spill-tekst{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:40px 44px}
+.spill-tittel{font-family:"Source Serif 4",Georgia,serif;font-weight:300;font-size:34px;line-height:1.2;text-wrap:balance}
+.spill-info{font-size:16px;color:#d7dee6;margin-top:14px}
+.spill-knapp{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--cyan);color:var(--navy);font-weight:500;font-size:16px;padding:16px 28px;margin-top:32px}.spill:hover .spill-knapp{background:#fff}
 .filmvindu{width:min(960px,calc(100vw - 32px));max-width:none;padding:0;border:0;background:none;color:#fff;overflow:visible}
 .filmvindu::backdrop{background:rgba(5,28,44,.92)}
 .filmvindu video{display:block;width:100%;height:auto;background:var(--navy)}
@@ -120,7 +125,7 @@ h1,h2.statement{text-wrap:balance}
 .utkast textarea{min-height:88px}
 .utkast .form-result{background:#fff;color:var(--ink);border:0}.utkast .form-result h3{color:var(--black)}.navy .utkast .form-result a{color:var(--indigo)}
 .fast{display:none}
-@media (max-width:1000px){.topp{grid-template-columns:minmax(0,1fr) 230px}.topp img{width:230px}.topp h1{font-size:38px}.omtaler{gap:28px}.omtaler blockquote{font-size:18px}.demo{gap:40px}.sporsmal{grid-template-columns:1fr;gap:32px}.bransjer{display:none}.bransjer.under{display:block;margin:0}.under a{display:inline-block;margin-right:20px}}
+@media (max-width:1000px){.topp{grid-template-columns:minmax(0,1fr) 230px}.topp img{width:230px}.topp h1{font-size:38px}.omtaler{gap:28px}.omtaler blockquote{font-size:18px}.demo{gap:40px}.spill{grid-template-columns:1fr}.spill-tekst{padding:32px}.sporsmal{grid-template-columns:1fr;gap:32px}.bransjer{display:none}.bransjer.under{display:block;margin:0}.under a{display:inline-block;margin-right:20px}}
 @media (max-width:900px){.fakta{grid-template-columns:1fr 1fr;gap:24px 20px}.pakker{grid-template-columns:1fr;gap:20px}.pakke{display:block}.utkast{grid-template-columns:1fr;gap:40px}}
 @media (max-width:760px){
 section.block{padding-top:64px;padding-bottom:64px}
@@ -131,7 +136,7 @@ section.block{padding-top:64px;padding-bottom:64px}
 .step-row.tre{grid-template-columns:1fr}.block .knapp{display:none}
 .hvem{grid-template-columns:96px minmax(0,1fr);gap:20px}.hvem img{grid-row:auto;width:96px;height:116px}.hvem div{align-self:center}.hvem h2.statement{font-size:26px}.hvem .om{grid-column:1/-1}
 .stjerner{margin-top:44px}.omtaler{grid-template-columns:1fr;gap:28px}.omtaler blockquote{font-size:19px}
-.demo{grid-template-columns:1fr;gap:28px;margin-top:36px}.venstre{display:contents}.spill{order:3;justify-self:start;margin-top:4px!important}.demo-innhold{padding:24px 20px 20px}.demo-chat p{max-width:90%}
+.demo{grid-template-columns:1fr;gap:28px;margin-top:36px}.spill{grid-template-columns:1fr;margin-top:44px}.spill-tekst{padding:28px 24px 32px}.spill-tittel{font-size:27px}.spill-knapp{margin-top:24px;align-self:stretch;text-align:center}.demo-innhold{padding:24px 20px 20px}.demo-chat p{max-width:90%}
 .hovedpris h2{font-size:48px}.velg{font-size:25px}
 .med .check-list,.med .to{grid-template-columns:1fr}.med .to{gap:32px}
 .utkast .contact-form{padding:28px 20px}
@@ -250,7 +255,6 @@ section.block{padding-top:64px;padding-bottom:64px}
       <p>Fredag er endret fra <span class="tlf">08&ndash;16</span> til <span class="tlf">08&ndash;14</span> på kontaktsiden og nederst på alle sidene. Skal jeg legge den ut?</p>
       <p class="fra">Ja, legg den ut.</p>
     </div>
-    <button class="spill" type="button"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#051c2c"/><path d="M18 14.5l12 7.5-12 7.5z" fill="#fff"/></svg>Se det på film (45 sekunder)</button>
     </div>
     <div class="demo-side" aria-hidden="true">
       <div class="demo-topp"><span></span><span></span><span></span><em>deresbedrift.no/kontakt</em></div>
@@ -262,6 +266,10 @@ section.block{padding-top:64px;padding-bottom:64px}
       </div>
     </div>
   </div>
+  <button class="spill" type="button">
+    <span class="spill-bilde"><img src="../images/nettside-video-8-boks.webp" alt="" width="1280" height="720" loading="lazy"></span>
+    <span class="spill-tekst"><span class="spill-tittel">Se en nettside bli endret.</span><span class="spill-info">Film på 45 sekunder, med musikk.</span><span class="spill-knapp"><svg width="13" height="15" viewBox="0 0 13 15" aria-hidden="true"><path d="M0 0l13 7.5L0 15z" fill="currentColor"/></svg>Spill av filmen</span></span>
+  </button>
   <dialog class="filmvindu" aria-label="Film: slik endrer dere nettsiden">
     <button type="button">Lukk</button>
     <video controls playsinline preload="none" poster="../images/nettside-video-8-start.jpg" width="1920" height="1080"><source src="../images/nettside-video-8.mp4" type="video/mp4"></video>
