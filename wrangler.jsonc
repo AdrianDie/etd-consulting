@@ -1,8 +1,11 @@
 {
   "name": "etd-consulting",
   "compatibility_date": "2026-09-01",
+  "main": "video-worker.js",
   "assets": {
     "directory": ".",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/images/*.mp4"]
   }
 }
