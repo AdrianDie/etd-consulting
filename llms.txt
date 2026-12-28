@@ -32,7 +32,7 @@ Samarbeidsformer: prosjektbasert (avgrenset prosjekt fra start til levering), ra
 
 ## Nettside for små bedrifter
 
-- 3 900 kr én gang for en vanlig bedriftsside, med oppsett og opplæring. Gratis utkast først.
+- 3 900 kr eks. mva. én gang for en vanlig bedriftsside, med oppsett og opplæring. Gratis utkast først.
 - Kunden kan endre nettsiden selv ved å skrive på norsk hva som skal endres, og får et kurs med over 50 korte leksjoner. Da er det ingen månedspris til ETD.
 - Drift, hvis kunden vil: 350 kr per måned eks. mva, med tre timer utviklingstid i året. Med SEO: 450 kr per måned eks. mva.
 - Mer: https://etdconsulting.no/nettside-du-styrer-selv/
@@ -94,7 +94,7 @@ Adrian Dietrichs er dataingeniør. Han har jobbet som dataingeniør blant annet 
 - [Artikkel: Hvilke krav gjelder for bedriftens nettside?](https://etdconsulting.no/krav-til-nettside/)
 - [Artikkel: Trenger et enkeltpersonforetak nettside?](https://etdconsulting.no/nettside-enkeltpersonforetak/)
 - [Artikkel: Hva bør en nettside for klinikk eller behandler inneholde?](https://etdconsulting.no/nettside-klinikk/)
-- [Nettside dere eier og endrer selv](https://etdconsulting.no/nettside-du-styrer-selv/): for små bedrifter, endres ved å skrive til en AI på norsk, 3 900 kr én gang, ingen månedspris til ETD, gratis utkast, oppsett og opplæring følger med
+- [Nettside dere eier og endrer selv](https://etdconsulting.no/nettside-du-styrer-selv/): for små bedrifter, endres ved å skrive til en AI på norsk, 3 900 kr eks. mva. én gang, ingen månedspris til ETD, gratis utkast, oppsett og opplæring følger med
 - [Artikkel: Hva koster det å ha en nettside?](https://etdconsulting.no/hva-koster-det-a-ha-nettside/)
 - [Artikkel: Hvem eier nettsiden, bedriften eller webbyrået?](https://etdconsulting.no/hvem-eier-nettsiden/)
 - [Artikkel: Hvordan endrer vi tekst og bilder på nettsiden selv?](https://etdconsulting.no/endre-tekst-pa-nettside/)
