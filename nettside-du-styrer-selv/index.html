@@ -392,7 +392,8 @@ section.block{padding-top:64px;padding-bottom:64px}
     e.preventDefault();
     var b=f.querySelector('button');b.disabled=true;b.textContent='Sender…';
     function vis(id){var ok=id==='utkast-takk';document.getElementById('utkast-feil').style.display=ok?'none':'block';if(ok){f.style.display='none';document.getElementById(id).style.display='block';}else{b.disabled=false;b.textContent='Prøv igjen';}}
-    fetch('https://kurs-api.etdconsulting.no/skjema',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)})
+    var fd=new FormData(f);fd.append('Kom fra',(new URLSearchParams(location.search).get('fra')||'').replace(/[^a-z0-9-]/gi,'').slice(0,60)||'ikke merket');
+    fetch('https://kurs-api.etdconsulting.no/skjema',{method:'POST',headers:{Accept:'application/json'},body:fd})
       .then(function(r){return r.json().then(function(d){vis(r.ok&&d.success?'utkast-takk':'utkast-feil');});})
       .catch(function(){vis('utkast-feil');});
   });
