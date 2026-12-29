@@ -31,7 +31,7 @@ export default {
 };
 
 // Teller hendelser på landingssiden per dag. Lagrer bare summen, aldri hvem, IP eller nettleser.
-const HENDELSER = ["besok", "ring", "skjema-startet", "skjema-sendt", "video"];
+const HENDELSER = ["besok", "ring", "skjema-startet", "skjema-sendt", "skjema-feilet", "epost", "video"];
 async function tell(request, env) {
   const svar = new Response(null, { status: 204 });
   if (request.method !== "POST" || request.headers.get("Origin") !== new URL(request.url).origin) return svar;
