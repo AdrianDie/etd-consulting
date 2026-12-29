@@ -6,6 +6,7 @@
     "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/images/*.mp4"]
-  }
+    "run_worker_first": ["/images/*.mp4", "/tell"]
+  },
+  "d1_databases": [{ "binding": "TALL", "database_name": "etd-besok", "database_id": "2d5c8381-5316-4d2f-8892-0cb8355f0313" }]
 }

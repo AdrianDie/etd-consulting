@@ -19,7 +19,8 @@
 <meta name="twitter:image" content="https://etdconsulting.no/images/kunde-heimdalbygg.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,300;8..60,400&amp;display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../style.css?v=27">
 <link rel="icon" type="image/svg+xml" href="../images/favicon.svg">
 <link rel="icon" type="image/png" href="../images/favicon-32.png">
@@ -28,7 +29,7 @@
 <style>
 html{scroll-padding-top:90px}
 h1,h2.statement{text-wrap:balance}
-.tlf{white-space:nowrap}
+.tlf{white-space:nowrap}.om a,.fra-dm a,.svar a,.to a,.form-note a{text-decoration:underline;text-underline-offset:3px}
 .topp{display:grid;grid-template-columns:minmax(0,620px) 270px;justify-content:space-between;align-items:center;gap:40px;padding-top:64px;padding-bottom:64px}
 .topp h1{line-height:1.15;font-size:46px}
 .topp img{display:block;width:270px;height:auto}
@@ -135,6 +136,7 @@ h1,h2.statement{text-wrap:balance}
 @media (max-width:1000px){.topp{grid-template-columns:minmax(0,1fr) 230px}.topp img{width:230px}.topp h1{font-size:38px}.omtaler{gap:16px}.omtaler figure{padding:24px 20px}.omtaler blockquote{font-size:18px}.demo{gap:40px}.spill{grid-template-columns:1fr}.spill-tekst{padding:32px}.sporsmal{grid-template-columns:1fr;gap:32px}.bransjer{display:none}.bransjer.under{display:block;margin:0}.under a{display:inline-block;margin-right:20px}}
 @media (max-width:900px){.fakta{grid-template-columns:1fr 1fr;gap:24px 20px}.pakker{grid-template-columns:1fr;gap:20px}.pakke{display:block}.utkast{grid-template-columns:1fr;gap:40px}}
 @media (max-width:760px){
+.utkast .contact-form button{width:100%}
 section.block{padding-top:64px;padding-bottom:64px}
 .topp{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px;gap:44px}.topp h1{font-size:34px}.topp img{width:210px;margin:0 auto}
 .fakta{padding:28px 20px}.fakta strong{font-size:17px}.fakta li{font-size:14px}
@@ -170,7 +172,7 @@ section.block{padding-top:64px;padding-bottom:64px}
 
 <section class="page-hero topp">
   <div>
-    <p class="kicker">Nettsider for små bedrifter</p>
+    <p class="kicker">Få laget nettside til bedriften</p>
     <h1>Ny nettside for 3&nbsp;900&nbsp;kr. Se den før dere betaler.</h1>
     <p class="lead">Vi lager et gratis utkast til bedriften deres innen 3 arbeidsdager. Liker dere det, legger vi siden ut. Liker dere det ikke, koster det ingenting.</p>
     <div class="hero-actions">
@@ -178,7 +180,7 @@ section.block{padding-top:64px;padding-bottom:64px}
       <a href="#eksempler" class="btn-ghost">Se nettsider vi har laget</a>
     </div>
   </div>
-  <img src="../images/nettside-kunde-mobil.webp" alt="Nettsiden til Heimdal Bygg på mobil" width="620" height="1298">
+  <img src="../images/nettside-kunde-mobil.webp" alt="Nettsiden til Heimdal Bygg på mobil" width="620" height="1298" fetchpriority="high">
 </section>
 
 <ul class="fakta">
@@ -201,24 +203,24 @@ section.block{padding-top:64px;padding-bottom:64px}
     </div>
   </div>
   <ul class="galleri" tabindex="0" aria-label="Nettsider vi har laget">
-    <li><img src="../images/prosjekt-lataqueria.webp" alt="Nettsiden til La Taqueria på PC og mobil" width="1080" height="700" loading="lazy"><strong>La Taqueria</strong><span>Restaurant i Bergen</span></li>
-    <li><img src="../images/prosjekt-heimdalbygg.webp" alt="Nettsiden til Heimdal Bygg på PC og mobil" width="1080" height="700" loading="lazy"><strong>Heimdal Bygg</strong><span>Tømrer og murer i Trondheim</span></li>
-    <li><img src="../images/prosjekt-kyrreprofil.webp" alt="Nettsiden til Kyrre Profil på PC og mobil" width="1080" height="700" loading="lazy"><strong>Kyrre Profil</strong><span>Profilklær og reklameartikler i Bergen</span></li>
-    <li><img src="../images/prosjekt-molinett.webp" alt="Nettsiden til Molinett The Barber’s på PC og mobil" width="1080" height="700" loading="lazy"><strong>Molinett The Barber’s</strong><span>Frisør i Bodø</span></li>
-    <li><img src="../images/prosjekt-sushisandviken.webp" alt="Nettsiden til Sushi Roll Sandviken på PC og mobil" width="1080" height="700" loading="lazy"><strong>Sushi Roll Sandviken</strong><span>Sushirestaurant i Bergen</span></li>
-    <li><img src="../images/prosjekt-elmerlaahne.webp?v=5" alt="Forsiden til Elmer Laahne på PC og mobil, satt opp med to fotografier som bakgrunn" width="1080" height="700" loading="lazy"><strong>Elmer Laahne</strong><span>Kunstfotograf</span></li>
-    <li><img src="../images/prosjekt-kakure.webp" alt="Nettsiden til Kakure Omakase på PC og mobil" width="1080" height="700" loading="lazy"><strong>Kakure Omakase</strong><span>Omakase i Bergen</span></li>
-    <li><img src="../images/prosjekt-pastavino.webp" alt="Nettsiden til Pasta Vino på PC og mobil" width="1080" height="700" loading="lazy"><strong>Pasta Vino</strong><span>Italiensk restaurant i Bergen</span></li>
-    <li><img src="../images/prosjekt-megleren.webp" alt="Nettsiden til Megleren på PC og mobil" width="1080" height="700" loading="lazy"><strong>Megleren</strong><span>Bar i Sandnes. Dette er et utkast</span></li>
-    <li><img src="../images/prosjekt-energimesteren.webp" alt="Nettsiden til Energimesteren på PC og mobil" width="1080" height="700" loading="lazy"><strong>Energimesteren</strong><span>Energistyring for bygg i Sandnes</span></li>
-    <li><img src="../images/prosjekt-salt.webp" alt="Nettsiden til Restaurant Salt på PC og mobil" width="1080" height="700" loading="lazy"><strong>Restaurant Salt</strong><span>Restaurant i Høysand</span></li>
-    <li><img src="../images/prosjekt-agderit.webp" alt="Nettsiden til Agder IT på PC og mobil" width="1080" height="700" loading="lazy"><strong>Agder IT</strong><span>IT-drift i Kristiansand</span></li>
-    <li><img src="../images/prosjekt-sandnesibk.webp" alt="Nettsiden til Sandnes IBK på PC og mobil" width="1080" height="700" loading="lazy"><strong>Sandnes IBK</strong><span>Innebandyklubb i Sandnes</span></li>
-    <li><img src="../images/prosjekt-shiraz.webp" alt="Nettsiden til Shiraz på PC og mobil" width="1080" height="700" loading="lazy"><strong>Shiraz</strong><span>Persisk restaurant i Bergen</span></li>
-    <li><img src="../images/prosjekt-sithi.webp" alt="Nettsiden til Bergen Hindu Sabha på PC og mobil" width="1080" height="700" loading="lazy"><strong>Bergen Hindu Sabha</strong><span>Hindutempel i Bergen</span></li>
-    <li><img src="../images/prosjekt-sushisentrum.webp" alt="Nettsiden til Sushi Roll Sentrum på PC og mobil" width="1080" height="700" loading="lazy"><strong>Sushi Roll Sentrum</strong><span>Sushi og takeaway i Bergen</span></li>
-    <li><img src="../images/prosjekt-skjeberg.webp" alt="Nettsiden til Skjeberg Camping på PC og mobil" width="1080" height="700" loading="lazy"><strong>Skjeberg Camping</strong><span>Familiecamping i Østfold. Dette er et utkast</span></li>
-    <li><img src="../images/prosjekt-emils.webp" alt="Nettsiden til Emil’s Kebab &amp; Pizzeria på PC og mobil" width="1080" height="700" loading="lazy"><strong>Emil’s Kebab &amp; Pizzeria</strong><span>Gatekjøkken i Bergen</span></li>
+    <li><img src="../images/prosjekt-lataqueria.webp" srcset="../images/prosjekt-lataqueria-540.webp 540w, ../images/prosjekt-lataqueria.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til La Taqueria på PC og mobil" width="1080" height="700" loading="lazy"><strong>La Taqueria</strong><span>Restaurant i Bergen</span></li>
+    <li><img src="../images/prosjekt-heimdalbygg.webp" srcset="../images/prosjekt-heimdalbygg-540.webp 540w, ../images/prosjekt-heimdalbygg.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Heimdal Bygg på PC og mobil" width="1080" height="700" loading="lazy"><strong>Heimdal Bygg</strong><span>Tømrer og murer i Trondheim</span></li>
+    <li><img src="../images/prosjekt-kyrreprofil.webp" srcset="../images/prosjekt-kyrreprofil-540.webp 540w, ../images/prosjekt-kyrreprofil.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Kyrre Profil på PC og mobil" width="1080" height="700" loading="lazy"><strong>Kyrre Profil</strong><span>Profilklær og reklameartikler i Bergen</span></li>
+    <li><img src="../images/prosjekt-molinett.webp" srcset="../images/prosjekt-molinett-540.webp 540w, ../images/prosjekt-molinett.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Molinett The Barber’s på PC og mobil" width="1080" height="700" loading="lazy"><strong>Molinett The Barber’s</strong><span>Frisør i Bodø</span></li>
+    <li><img src="../images/prosjekt-sushisandviken.webp" srcset="../images/prosjekt-sushisandviken-540.webp 540w, ../images/prosjekt-sushisandviken.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Sushi Roll Sandviken på PC og mobil" width="1080" height="700" loading="lazy"><strong>Sushi Roll Sandviken</strong><span>Sushirestaurant i Bergen</span></li>
+    <li><img src="../images/prosjekt-elmerlaahne.webp?v=5" srcset="../images/prosjekt-elmerlaahne-540.webp?v=5 540w, ../images/prosjekt-elmerlaahne.webp?v=5 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Forsiden til Elmer Laahne på PC og mobil, satt opp med to fotografier som bakgrunn" width="1080" height="700" loading="lazy"><strong>Elmer Laahne</strong><span>Kunstfotograf</span></li>
+    <li><img src="../images/prosjekt-kakure.webp" srcset="../images/prosjekt-kakure-540.webp 540w, ../images/prosjekt-kakure.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Kakure Omakase på PC og mobil" width="1080" height="700" loading="lazy"><strong>Kakure Omakase</strong><span>Omakase i Bergen</span></li>
+    <li><img src="../images/prosjekt-pastavino.webp" srcset="../images/prosjekt-pastavino-540.webp 540w, ../images/prosjekt-pastavino.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Pasta Vino på PC og mobil" width="1080" height="700" loading="lazy"><strong>Pasta Vino</strong><span>Italiensk restaurant i Bergen</span></li>
+    <li><img src="../images/prosjekt-megleren.webp" srcset="../images/prosjekt-megleren-540.webp 540w, ../images/prosjekt-megleren.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Megleren på PC og mobil" width="1080" height="700" loading="lazy"><strong>Megleren</strong><span>Bar i Sandnes. Dette er et utkast</span></li>
+    <li><img src="../images/prosjekt-energimesteren.webp" srcset="../images/prosjekt-energimesteren-540.webp 540w, ../images/prosjekt-energimesteren.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Energimesteren på PC og mobil" width="1080" height="700" loading="lazy"><strong>Energimesteren</strong><span>Energistyring for bygg i Sandnes</span></li>
+    <li><img src="../images/prosjekt-salt.webp" srcset="../images/prosjekt-salt-540.webp 540w, ../images/prosjekt-salt.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Restaurant Salt på PC og mobil" width="1080" height="700" loading="lazy"><strong>Restaurant Salt</strong><span>Restaurant i Høysand</span></li>
+    <li><img src="../images/prosjekt-agderit.webp" srcset="../images/prosjekt-agderit-540.webp 540w, ../images/prosjekt-agderit.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Agder IT på PC og mobil" width="1080" height="700" loading="lazy"><strong>Agder IT</strong><span>IT-drift i Kristiansand</span></li>
+    <li><img src="../images/prosjekt-sandnesibk.webp" srcset="../images/prosjekt-sandnesibk-540.webp 540w, ../images/prosjekt-sandnesibk.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Sandnes IBK på PC og mobil" width="1080" height="700" loading="lazy"><strong>Sandnes IBK</strong><span>Innebandyklubb i Sandnes</span></li>
+    <li><img src="../images/prosjekt-shiraz.webp" srcset="../images/prosjekt-shiraz-540.webp 540w, ../images/prosjekt-shiraz.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Shiraz på PC og mobil" width="1080" height="700" loading="lazy"><strong>Shiraz</strong><span>Persisk restaurant i Bergen</span></li>
+    <li><img src="../images/prosjekt-sithi.webp" srcset="../images/prosjekt-sithi-540.webp 540w, ../images/prosjekt-sithi.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Bergen Hindu Sabha på PC og mobil" width="1080" height="700" loading="lazy"><strong>Bergen Hindu Sabha</strong><span>Hindutempel i Bergen</span></li>
+    <li><img src="../images/prosjekt-sushisentrum.webp" srcset="../images/prosjekt-sushisentrum-540.webp 540w, ../images/prosjekt-sushisentrum.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Sushi Roll Sentrum på PC og mobil" width="1080" height="700" loading="lazy"><strong>Sushi Roll Sentrum</strong><span>Sushi og takeaway i Bergen</span></li>
+    <li><img src="../images/prosjekt-skjeberg.webp" srcset="../images/prosjekt-skjeberg-540.webp 540w, ../images/prosjekt-skjeberg.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Skjeberg Camping på PC og mobil" width="1080" height="700" loading="lazy"><strong>Skjeberg Camping</strong><span>Familiecamping i Østfold. Dette er et utkast</span></li>
+    <li><img src="../images/prosjekt-emils.webp" srcset="../images/prosjekt-emils-540.webp 540w, ../images/prosjekt-emils.webp 1080w" sizes="(max-width:760px) 92vw, 536px" alt="Nettsiden til Emil’s Kebab &amp; Pizzeria på PC og mobil" width="1080" height="700" loading="lazy"><strong>Emil’s Kebab &amp; Pizzeria</strong><span>Gatekjøkken i Bergen</span></li>
   </ul>
 </section>
 
@@ -240,7 +242,7 @@ section.block{padding-top:64px;padding-bottom:64px}
       <p class="section-kicker">Hvem dere snakker med</p>
       <h2 class="statement">Dere ringer Adrian, ikke et kundesenter.</h2>
     </div>
-    <p class="om">Adrian Dietrichs driver ETD i Stavanger og er kontaktpersonen deres hele veien. Ring eller send SMS til <a href="tel:+4793439278" class="tlf">934 39 278</a>.</p>
+    <p class="om">Adrian Dietrichs driver ETD i Stavanger og er kontaktpersonen deres hele veien. ETD AS har org.nr. 938&nbsp;722&nbsp;323. Ring eller send SMS til <a href="tel:+4793439278" class="tlf">934 39 278</a>.</p>
   </div>
   <h3 class="omtale-tittel">Dette sier kundene på Google.</h3>
   <p class="fra-dm"><a href="https://share.google/fHS39JqgLBA2hwzly" target="_blank" rel="noopener">5,0 av 5 i snitt</a>. Her er tre av sju omtaler. Disse tre gjelder nettsider Adrian har laget gjennom Dietrichs Marketing, som han også driver.</p>
@@ -279,7 +281,7 @@ section.block{padding-top:64px;padding-bottom:64px}
   </button>
   <dialog class="filmvindu" aria-label="Film: slik endrer dere nettsiden">
     <button type="button">Lukk</button>
-    <video controls playsinline preload="none" poster="../images/nettside-video-8-start.jpg" width="1920" height="1080"><source src="../images/nettside-video-8.mp4" type="video/mp4"></video>
+    <video controls playsinline preload="none" data-poster="../images/nettside-video-8-start.jpg" width="1920" height="1080"><source src="../images/nettside-video-8.mp4" type="video/mp4"></video>
     <p>Bedriften i videoen er oppdiktet. Prisen i videoen er eks. mva.</p>
   </dialog>
 </section>
@@ -383,16 +385,21 @@ section.block{padding-top:64px;padding-bottom:64px}
 <div class="fast"><a href="#utkast">Få et gratis utkast</a><a href="tel:+4793439278" class="ringeknapp">Ring</a></div>
 <script>
 (function(){
+  var fra=(new URLSearchParams(location.search).get('fra')||'').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,60);
+  function tell(h){if(fra!=='meg'&&navigator.sendBeacon)navigator.sendBeacon('/tell',h+'|'+fra);}
+  tell('besok');
+  document.addEventListener('click',function(e){if(e.target.closest('a[href^="tel:"],a[href^="sms:"]'))tell('ring');});
   var f=document.getElementById('utkast-skjema'),d=document.querySelector('.filmvindu'),v=d.querySelector('video');
-  document.querySelector('.spill').addEventListener('click',function(){d.showModal();v.play();});
+  document.querySelector('.spill').addEventListener('click',function(){v.poster=v.dataset.poster;d.showModal();v.play();tell('video');});
   d.querySelector('button').addEventListener('click',function(){d.close();});
   d.addEventListener('click',function(e){if(e.target===d)d.close();});
   d.addEventListener('close',function(){v.pause();});
+  f.addEventListener('input',function(){tell('skjema-startet');},{once:true});
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var b=f.querySelector('button');b.disabled=true;b.textContent='Sender…';
-    function vis(id){var ok=id==='utkast-takk';document.getElementById('utkast-feil').style.display=ok?'none':'block';if(ok){f.style.display='none';document.getElementById(id).style.display='block';}else{b.disabled=false;b.textContent='Prøv igjen';}}
-    var fd=new FormData(f);fd.append('Kom fra',(new URLSearchParams(location.search).get('fra')||'').replace(/[^a-z0-9-]/gi,'').slice(0,60)||'ikke merket');
+    function vis(id){var ok=id==='utkast-takk';document.getElementById('utkast-feil').style.display=ok?'none':'block';if(ok){tell('skjema-sendt');f.style.display='none';document.getElementById(id).style.display='block';}else{b.disabled=false;b.textContent='Prøv igjen';}}
+    var fd=new FormData(f);fd.append('Kom fra',fra||'ikke merket');
     fetch('https://kurs-api.etdconsulting.no/skjema',{method:'POST',headers:{Accept:'application/json'},body:fd})
       .then(function(r){return r.json().then(function(d){vis(r.ok&&d.success?'utkast-takk':'utkast-feil');});})
       .catch(function(){vis('utkast-feil');});
